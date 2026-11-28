@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f6f3ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ZIAD COACH — مدربك الشخصي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ec;--bg2:#efe9dd;--surface:#ffffff;--surface2:#faf7f1;--line:#e4dccb;--line2:#d8cdb6;
+  --ink:#16182b;--ink2:#4a4e68;--muted:#80849c;
+  --brand:#2a2f8f;--brand2:#4b52d6;--accent:#f2a516;--accent2:#ffcf5a;
+  --ok:#119a62;--ok-bg:#e3f6ec;--bad:#d63a4a;--bad-bg:#fde7e9;--warn:#e08a00;--warn-bg:#fdf1dc;
+  --s1:#4b52d6;--s2:#0e9f9a;--s4:#e08a00;--s5:#2f9e44;--sx:#c2417a;
+  --shadow:0 1px 2px rgba(22,24,43,.06),0 8px 24px -12px rgba(22,24,43,.18);
+  --shadow-lg:0 30px 60px -30px rgba(22,24,43,.35);
+  --grid:rgba(42,47,143,.06);--onc:#fff;
+  /* aliases used by the app */
+  --s1x:var(--surface);--s2x:var(--surface2);--s3:var(--bg2);--ln:var(--line);--tx:var(--ink);--mu:var(--muted);
+  --lime:var(--brand2);--lime-d:color-mix(in srgb,var(--brand2) 10%,transparent);
+  --g:var(--ok);--g-d:var(--ok-bg);--o:var(--warn);--o-d:var(--warn-bg);--r:var(--bad);--r-d:var(--bad-bg);
+  --push:var(--sx);--pull:var(--s1);--legs:var(--s4);--upperA:var(--brand);--upperB:var(--s2);
+}
+[data-theme="dark"]{
+  --bg:#0b0d1a;--bg2:#10132a;--surface:#141833;--surface2:#191e3d;--line:#252b52;--line2:#323a6b;
+  --ink:#eef0ff;--ink2:#b8bce0;--muted:#7f85b3;
+  --brand:#9aa1ff;--brand2:#7c84ff;--accent:#ffbe3b;--accent2:#ffd86b;
+  --ok:#37d38c;--ok-bg:rgba(55,211,140,.12);--bad:#ff6577;--bad-bg:rgba(255,101,119,.12);--warn:#ffb02e;--warn-bg:rgba(255,176,46,.12);
+  --s1:#8b91ff;--s2:#2fd3cc;--s4:#ffb02e;--s5:#5fd36f;--sx:#ff7ab3;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
+  --shadow-lg:0 30px 70px -30px rgba(0,0,0,.8);--grid:rgba(154,161,255,.05);--onc:#0b0d1a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:"Cairo","Plus Jakarta Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;transition:background-color .3s;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;outline:none;width:100%;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 18%,transparent)}
+.num{font-family:"Plus Jakarta Sans","Cairo",sans-serif;font-weight:800;letter-spacing:-.02em;direction:ltr;display:inline-block}
+.app{max-width:760px;margin:auto;padding:0 16px 110px}
+.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;margin:0 -16px 16px;padding-inline:16px;
+  backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:15px;box-shadow:0 6px 16px -6px var(--brand2)}
+[data-theme="dark"] .logo .mark{color:#0b0d1a}
+.logo b{font-family:"Plus Jakarta Sans";font-weight:800;font-size:17px;letter-spacing:-.01em;line-height:1.1}
+.logo small{display:block;color:var(--muted);font-size:11px;font-weight:600}
+.tbar{display:flex;gap:8px}
+.ibtn{width:40px;height:40px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;box-shadow:var(--shadow);transition:.2s}
+.ibtn:hover{border-color:var(--brand2);transform:translateY(-1px)}
+.ibtn svg{width:18px;height:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px;line-height:1.35}
+.card h3 .r{margin-inline-start:auto;color:var(--muted);font-size:12px;font-weight:700}
+.mu{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:13px;background:var(--surface2);border:1px solid var(--line);font-weight:800;font-size:14px;transition:.2s;color:var(--ink)}
+.btn:hover{border-color:var(--brand2)}
+.btn:active{transform:scale(.97)}
+.btn.lime{background:var(--brand2);color:#fff;border-color:transparent;box-shadow:0 8px 20px -10px var(--brand2)}
+[data-theme="dark"] .btn.lime{color:#0b0d1a}
+.btn.lime:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.block{width:100%}
+.btn.sm{padding:8px 12px;font-size:12px;border-radius:10px}
+.row{display:flex;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:480px){.grid4{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat .num{font-size:26px;line-height:1.1}
+.stat small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:24px}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--wc)}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;inset-inline-end:-90px;top:-110px;background:radial-gradient(circle,color-mix(in srgb,var(--wc) 22%,transparent),transparent 65%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-size:13px;color:var(--ink2);font-weight:700}
+.hero .eyebrow:first-child{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--line)}
+.hero .eyebrow:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.wbig{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:clamp(44px,11vw,64px);line-height:1.05;color:var(--wc);letter-spacing:-.03em;margin-top:6px;direction:ltr;text-align:right}
+.wsub{color:var(--ink2);font-size:15px;margin:2px 0 12px}
+.exl{margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.exl div{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px;gap:8px;font-weight:600}
+.exl div:last-child{border-bottom:0}
+.exl div:nth-child(odd){background:var(--surface2)}
+.exl .tg{color:var(--wc);font-weight:800;font-size:12px;white-space:nowrap;direction:ltr;background:color-mix(in srgb,var(--wc) 12%,transparent);padding:3px 9px;border-radius:999px}
+.rot{display:flex;gap:4px;margin-top:14px;padding:4px;background:var(--surface2);border:1px solid var(--line);border-radius:14px}
+.rot span{flex:1;text-align:center;font-size:11px;font-weight:800;padding:7px 2px;border-radius:10px;color:var(--ink2);font-family:"Plus Jakarta Sans"}
+.rot span.on{color:#fff}
+[data-theme="dark"] .rot span.on{color:#0b0d1a}
+/* coach card = exam-card style */
+.card.coachc{background:linear-gradient(135deg,#1b1f4b,#2a2f8f 55%,#5b2a86);color:#fff;border:0;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+.card.coachc::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;inset-inline-end:-100px;top:-130px;background:radial-gradient(circle,rgba(255,190,59,.5),transparent 65%)}
+.coach{display:flex;gap:12px;align-items:flex-start;position:relative;z-index:1}
+.coach .av{flex:0 0 46px;height:46px;border-radius:14px;background:var(--accent);color:#1b1f4b;display:grid;place-items:center;font-size:22px;box-shadow:0 10px 24px -10px var(--accent)}
+.coach b{opacity:.75;letter-spacing:.03em}
+.coach p{font-size:15px;line-height:1.75}
+.ready{display:grid;gap:12px}
+.ready .q{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.ready .q small{font-weight:600}
+.ready .opts{display:inline-flex;gap:2px;padding:3px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
+.ready .opts button{width:34px;height:32px;border-radius:9px;font-weight:800;color:var(--ink2);font-family:"Plus Jakarta Sans"}
+.ready .opts button.on{background:var(--ink);color:var(--bg)}
+.vol div{display:grid;grid-template-columns:96px 1fr 46px;gap:10px;align-items:center;font-size:13px;font-weight:600;margin-bottom:8px}
+.vbar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;position:relative;overflow:hidden}
+.vbar i{position:absolute;inset:0 auto 0 0;border-radius:99px;z-index:1;transition:width .6s}
+.vbar::after{content:"";position:absolute;top:0;bottom:0;left:var(--lo);width:calc(var(--hi) - var(--lo));background:color-mix(in srgb,var(--ok) 14%,transparent)}
+
+/* calendar */
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wd{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:3px 0}
+.cell{aspect-ratio:1/1.1;border-radius:12px;background:var(--surface2);border:1px solid var(--line);padding:5px;display:flex;flex-direction:column;justify-content:space-between;position:relative;cursor:pointer;transition:.15s}
+.cell:hover{border-color:var(--brand2);transform:translateY(-1px)}
+.cell:active{transform:scale(.95)}
+.cell.emp{background:none;border:none;cursor:default}
+.cell.emp:hover{transform:none}
+.cell .n{font-family:"Plus Jakarta Sans";font-weight:800;font-size:17px;line-height:1.1}
+.cell .m{position:absolute;top:5px;left:6px;font-size:8px;font-weight:700;color:var(--muted)}
+.cell .t{font-size:9px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Plus Jakarta Sans"}
+.cell.trained{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}.cell.trained .n{color:var(--ok)}
+.cell.rest{background:var(--warn-bg);border-color:color-mix(in srgb,var(--warn) 50%,transparent)}.cell.rest .n{color:var(--warn)}
+.cell.missed{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 50%,transparent)}.cell.missed .n{color:var(--bad)}
+.cell.today{outline:2.5px solid var(--brand2);outline-offset:2px}
+.cell.fut{opacity:.55}
+.cell.pn{border-style:dashed;border-color:var(--line2)}
+
+/* bottom nav */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.bnav .in{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.bnav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:700;color:var(--ink2);padding:6px 2px;border-radius:14px;transition:.2s}
+.bnav button span{font-size:19px;filter:grayscale(1);opacity:.65}
+.bnav button.on{background:var(--ink);color:var(--bg)}.bnav button.on span{filter:none;opacity:1}
+
+/* sheet */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(22,24,43,.45);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center}
+[data-theme="dark"] .ov{background:rgba(0,0,0,.6)}
+.ov.show{display:flex}
+@media(min-width:700px){.ov{align-items:center}}
+.sheet{background:var(--surface);border:1px solid var(--line);width:100%;max-width:600px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:up .3s cubic-bezier(.2,.9,.3,1.1)}
+@media(min-width:700px){.sheet{border-radius:26px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sh h2{font-size:20px;font-weight:800}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sb{padding:14px 4px;border-radius:15px;border:1.5px solid var(--line);background:var(--surface2);font-weight:800;font-size:14px;transition:transform .15s,border-color .2s}
+.sb:hover{transform:translateY(-1px)}
+.sb .e{display:block;font-size:22px;margin-bottom:2px}
+.sb.g.on{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}.sb.o.on{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}.sb.r.on{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+label.l{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 6px;letter-spacing:.02em}
+
+/* session screen */
+.screen{position:fixed;inset:0;z-index:50;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;display:none;flex-direction:column}
+.screen.show{display:flex}
+.s-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);max-width:760px;width:100%;margin:auto;background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.s-top .ttl{flex:1}
+.s-top .ttl b{font-family:"Plus Jakarta Sans";font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.1}
+.s-top .ttl small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.s-dots{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;max-width:760px;width:100%;margin:auto}
+.s-dots button{flex:0 0 36px;height:36px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:13px;color:var(--ink2);transition:.15s}
+.s-dots button.cur{outline:2.5px solid var(--brand2);outline-offset:2px;color:var(--ink)}
+.s-dots button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.s-body{flex:1;overflow:auto;padding:4px 16px 190px;max-width:760px;width:100%;margin:auto}
+.exname{font-size:28px;font-weight:800;line-height:1.2;letter-spacing:-.02em;font-family:"Plus Jakarta Sans","Cairo";direction:ltr;text-align:right}
+.target{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.target span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;color:var(--ink2);box-shadow:var(--shadow)}
+.sug{display:block;padding:14px 16px;border-radius:14px;font-size:14.5px;line-height:1.75;margin-bottom:14px;border:1px dashed color-mix(in srgb,var(--brand2) 45%,transparent);background:color-mix(in srgb,var(--brand2) 9%,transparent)}
+.sug.warn{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.sug b.big{font-family:"Plus Jakarta Sans";font-weight:800;font-size:30px;color:var(--brand2);display:block;direction:ltr;text-align:right;line-height:1.2;letter-spacing:-.02em}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.cues{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.85;margin-bottom:12px;display:none;box-shadow:var(--shadow)}
+.cues.show{display:block;animation:up .3s}
+.cues li{margin-inline-start:18px}
+.wu{background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.wu .it{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:13px}
+.wu .it input{width:20px;height:20px;accent-color:var(--brand2)}
+.setc{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;transition:.2s;box-shadow:var(--shadow)}
+.setc.done{border-color:var(--ok);background:var(--ok-bg)}
+.setc .top1{display:grid;grid-template-columns:34px 1fr 1fr 54px;gap:8px;align-items:center}
+.setc .idx{font-family:"Plus Jakarta Sans";font-weight:800;font-size:20px;color:var(--muted);text-align:center}
+.setc input{text-align:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:22px;padding:8px 4px;direction:ltr;background:var(--surface2)}
+.setc .lbl{font-size:11px;font-weight:700;color:var(--muted);text-align:center;margin-top:3px}
+.chk{height:52px;border-radius:14px;background:var(--surface2);border:1.5px solid var(--line);font-size:20px;font-weight:800;color:var(--muted);transition:.2s}
+.chk:hover{border-color:var(--ok)}
+.setc.done .chk{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rir{display:flex;gap:2px;margin-top:10px;padding:3px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}
+.rir button{flex:1;padding:6px 2px;border-radius:9px;font-size:11px;font-weight:800;color:var(--ink2)}
+.rir button.on{background:var(--ink);color:var(--bg)}
+.s-nav{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 70%,transparent);z-index:51}
+.s-nav .in{max-width:760px;margin:auto;display:flex;gap:8px}
+
+/* rest timer = CTA style */
+.rest{position:fixed;left:12px;right:12px;bottom:88px;z-index:70;max-width:736px;margin:auto;background:var(--ink);color:var(--bg);border-radius:22px;padding:12px 16px;display:none;align-items:center;gap:10px;box-shadow:var(--shadow-lg);overflow:hidden}
+.rest.show{display:flex;animation:up .3s}
+.rest .rt{font-family:"Plus Jakarta Sans";font-weight:800;font-size:38px;color:var(--accent);line-height:1;min-width:92px;text-align:center;direction:ltr;letter-spacing:-.02em}
+.rest .rl{flex:1;font-size:12px;opacity:.75}
+.rest .rl b{display:block;font-size:14px;opacity:1}
+.rest .btn{background:color-mix(in srgb,var(--bg) 12%,transparent);border-color:color-mix(in srgb,var(--bg) 20%,transparent);color:var(--bg)}
+.rest .btn.lime{background:var(--accent);color:#16182b;border-color:transparent}
+.rest .pb{position:absolute;bottom:0;right:0;height:4px;background:var(--accent);transition:width .25s linear}
+
+/* misc */
+canvas{width:100%;height:220px;display:block}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.hist div:last-child{border-bottom:0}
+.hist div span:last-child{direction:ltr;color:var(--ink2);text-align:left;font-family:"Plus Jakarta Sans"}
+.empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px;line-height:1.85;font-weight:600}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-140px);z-index:99;background:var(--ink);color:var(--bg);font-weight:700;padding:10px 18px;border-radius:12px;font-size:14px;transition:.35s cubic-bezier(.2,.9,.3,1.3);max-width:90vw;text-align:center;box-shadow:var(--shadow-lg)}
+.toast.show{transform:translate(-50%,0)}
+.libi{border-bottom:1px solid var(--line);padding:12px 2px}
+.libi:last-of-type{border-bottom:0}
+.libi summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.libi summary::-webkit-details-marker{display:none}
+.libi summary b{font-size:15px;font-family:"Plus Jakarta Sans"}
+.libi summary small{color:var(--muted);font-size:12px;display:block;font-weight:600}
+.libi[open]{background:var(--surface2);border-radius:14px;padding:12px;margin:6px -4px;border:1px solid var(--line)}
+.libi .body{font-size:14px;line-height:1.85;padding-top:8px;color:var(--ink2)}
+.libi .body li{margin-inline-start:18px}
+.tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.plates{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.plate{border-radius:8px;display:grid;place-items:center;font-family:"Plus Jakarta Sans";font-weight:800;color:#16182b;font-size:14px;width:46px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.08)}
+.macro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+@media(max-width:420px){.macro{grid-template-columns:repeat(2,1fr)}}
+.macro div{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 4px}
+.macro .num{font-size:24px;line-height:1.1}
+.macro small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.food div{display:flex;justify-content:space-between;align-items:center;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.food div:last-child{border-bottom:0}
+.prb{display:inline-block;background:var(--accent);color:#16182b;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle}
+.sum-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:14px 0}
+.sum-big div{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 4px}
+.sum-big .num{font-size:28px;color:var(--brand2);line-height:1.1}
+.sum-big small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+
+/* ===== gym identity ===== */
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none}
+.hi{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc,var(--brand2)) 14%,transparent);color:var(--hc,var(--brand2));font-size:18px}
+.logo .mark .ic{font-size:22px}
+.bnav button span{filter:none;opacity:1;height:22px;display:grid;place-items:center}
+.bnav button span .ic{font-size:21px}
+.coach .av .ic{font-size:24px}
+.hero .wm{position:absolute;inset-inline-start:-18px;top:46px;font-size:190px;color:var(--wc);opacity:.07;z-index:0;transform:rotate(-28deg);pointer-events:none}
+.hstats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.hstats span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:6px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);font-family:"Plus Jakarta Sans","Cairo"}
+.hstats span .ic{color:var(--wc);font-size:16px}
+.exl .xr{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.exl .xi{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--wc);color:#fff;font-weight:800;font-size:13px;font-family:"Plus Jakarta Sans"}
+[data-theme="dark"] .exl .xi{color:#0b0d1a}
+.exl .xn{min-width:0}
+.exl .xn b{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:14px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exl .xa{display:flex;align-items:center;gap:6px;flex:none}
+.infob{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:800;color:var(--ink2);box-shadow:var(--shadow);transition:.2s}
+.infob:hover{border-color:var(--wc,var(--brand2));color:var(--wc,var(--brand2));transform:translateY(-1px)}
+.infob .ic{font-size:14px}
+.bb{position:relative;height:10px;margin:18px 14px 6px;background:var(--surface2);border:1px solid var(--line);border-radius:99px}
+.bb i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:linear-gradient(90deg,var(--brand2),var(--sx));transition:width .6s}
+.bb::before,.bb::after{content:"";position:absolute;top:50%;width:12px;height:30px;border-radius:4px;background:var(--ink);transform:translateY(-50%);box-shadow:inset -3px 0 0 rgba(255,255,255,.18)}
+.bb::before{left:-14px}.bb::after{right:-14px}
+.xsteps{display:grid;gap:8px;counter-reset:s;margin:8px 0}
+.xsteps div{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.7}
+.xsteps div::before{counter-increment:s;content:counter(s);flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--xc,var(--brand2));color:#fff;font-weight:800;font-size:13px}
+[data-theme="dark"] .xsteps div::before{color:#0b0d1a}
+.callx{display:flex;gap:12px;padding:12px 14px;border-radius:14px;margin-top:10px;font-size:14px;line-height:1.7;border:1px dashed}
+.callx.warn{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.callx.tip{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.callx .ci{font-size:18px;flex:none}
+.xt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.xt div{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.xt b{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:18px;direction:ltr;color:var(--xc,var(--ink))}
+.xt small{color:var(--muted);font-size:11px;font-weight:700}
+.xhead{position:relative;border-radius:18px;padding:16px;margin-bottom:12px;overflow:hidden;background:color-mix(in srgb,var(--xc) 9%,var(--surface2));border:1.5px solid color-mix(in srgb,var(--xc) 35%,var(--line))}
+.xhead .wm{position:absolute;inset-inline-start:-10px;bottom:-30px;font-size:120px;color:var(--xc);opacity:.1;transform:rotate(-25deg)}
+.xhead h2{font-family:"Plus Jakarta Sans";font-weight:800;font-size:24px;direction:ltr;text-align:right;letter-spacing:-.02em;position:relative}
+
+
+.exl .xn b.pn{font-family:"Cairo";direction:rtl;white-space:normal;line-height:1.45}
+.exl>div{flex-wrap:wrap}
+.exl .xr{flex:1 1 200px}
+.exl .xa{margin-inline-start:auto}
+.exl .pt,.patl{display:block;font-size:11px;font-weight:800;color:var(--wc,var(--brand2));letter-spacing:.01em}
+.patl{font-size:12px;margin-top:6px;color:var(--brand2)}
+.chg{color:var(--brand2);font-weight:800;cursor:pointer;text-decoration:underline}
+.pickb{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;background:var(--wc,var(--brand2));color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 14px -8px var(--wc);white-space:nowrap}
+[data-theme="dark"] .pickb{color:#0b0d1a}
+.pickb .ic{font-size:14px}
+.pickhint{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;margin-top:12px;font-size:13.5px;line-height:1.7;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px dashed color-mix(in srgb,var(--accent) 55%,transparent)}
+.pickhint .ic{font-size:20px;color:var(--warn);margin-top:2px}
+.popts{display:grid;gap:8px}
+.popt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:15px;border:1.5px solid var(--line);background:var(--surface2);text-align:start;transition:transform .15s,border-color .2s}
+.popt:hover{border-color:var(--brand2);transform:translateY(-1px)}
+.popt.on{border-color:var(--ok);background:var(--ok-bg)}
+.popt .pe{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--brand2);font-size:20px}
+.popt .pt2{flex:1;min-width:0}
+.popt .pt2 b{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:15px;direction:ltr;text-align:right}
+.popt .pt2 small{color:var(--muted);font-size:12px;font-weight:600}
+.popt .ok{color:var(--ok);font-weight:800;font-size:18px}
+.custom{margin-top:10px;border:1px dashed var(--line2);border-radius:14px;padding:12px 14px}
+.custom summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--ink2);list-style:none;display:flex;gap:6px;align-items:center}
+.custom summary::-webkit-details-marker{display:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="logo"><div class="mark" id="mk"></div><div><b>ZIAD COACH</b><small id="topSub">مدربك الشخصي</small></div></div>
+    <div class="tbar"><button class="ibtn" id="themeBtn" onclick="toggleTheme()" title="الوضع الليلي"></button><button class="ibtn" onclick="openSettings()">⚙️</button></div>
+  </div>
+  <main id="view"></main>
+</div>
+
+<nav class="bnav"><div class="in">
+  <button data-t="home" onclick="go('home')"><span data-ic="dumbbell"></span>النهارده</button>
+  <button data-t="cal" onclick="go('cal')"><span data-ic="cal"></span>الكالندر</button>
+  <button data-t="prog" onclick="go('prog')"><span data-ic="trend"></span>تطوري</button>
+  <button data-t="body" onclick="go('body')"><span data-ic="food"></span>جسمي وأكلي</button>
+  <button data-t="lib" onclick="go('lib')"><span data-ic="book"></span>التمارين</button>
+</div></nav>
+
+<div class="screen" id="session"></div>
+<div class="rest" id="rest">
+  <div class="rt" id="restT">0:00</div>
+  <div class="rl"><b id="restL">راحة</b><span id="restS">خد نفسك واشرب مية</span></div>
+  <button class="btn sm" onclick="restAdd(-15)">−15</button>
+  <button class="btn sm" onclick="restAdd(15)">+15</button>
+  <button class="btn sm lime" onclick="restStop()">يلا</button>
+  <div class="pb" id="restP"></div>
+</div>
+<div class="ov" id="ov" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="impF" accept="application/json" style="display:none" onchange="importData(event)">
+
+<script>
+/* =====================================================================
+   ZIAD COACH — كل حاجة شغالة على الجهاز، من غير إنترنت ومن غير سيرفر
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const MUS={chest:'صدر',front_delt:'كتف أمامي',side_delt:'كتف جانبي',rear_delt:'كتف خلفي',triceps:'تراي',lats:'ظهر عريض',midback:'منتصف الظهر',biceps:'باي',forearms:'ساعد',quads:'أمامي',hams:'خلفي',glutes:'جلوتس',calves:'سمانة'};
+const EQ={bar:'بار',db:'دمبل',machine:'ماكينة',cable:'كابل',bw:'وزن الجسم'};
+
+/* ---------- مكتبة التمارين: طريقة الأداء + الغلط الشائع + البدائل ---------- */
+const LIB={
+bench:{n:'Bench Press',a:'بنش بار مستوي',m:['chest','triceps','front_delt'],eq:'bar',inc:2.5,comp:1,
+  c:['ضم لوحين الكتف لورا وتحت وثبّتهم طول السيت','البار ينزل على أسفل الصدر والكوع بزاوية ٤٥° تقريبًا مع الجسم','رجلك مثبتة في الأرض، والمؤخرة لازقة في الدكة'],
+  x:'إنك تخبط البار في صدرك أو تفتح الكوع ٩٠° (بيضغط على الكتف)',alt:['db_bench','machine_press','pushup']},
+db_bench:{n:'Flat DB Press',a:'مستوي دمبل',m:['chest','triceps','front_delt'],eq:'db',inc:2,comp:1,
+  c:['نزّل الدمبل لحد ما تحس بشد في الصدر','الكوع تحت الرسغ على طول','اطلع كأنك بتقرّب الدمبلز من بعض فوق'],x:'إنك تنزل نص المسافة بس',alt:['bench','machine_press']},
+machine_press:{n:'Chest Press Machine',a:'ماكينة صدر',m:['chest','triceps'],eq:'machine',inc:5,comp:1,
+  c:['ظبط الكرسي بحيث المسكات على مستوى نص الصدر','ضهرك لازق في المسند','نزول بطيء ٢-٣ ثواني'],x:'إن الكتف يطلع لقدام في آخر الحركة',alt:['bench','db_bench']},
+pushup:{n:'Push-ups',a:'ضغط',m:['chest','triceps'],eq:'bw',inc:0,comp:1,c:['الجسم خط مستقيم من الراس للكعب','الصدر يقرب من الأرض'],x:'إن الوسط يقع لتحت',alt:['bench']},
+incline_db:{n:'Incline DB Press',a:'عالي دمبل',m:['chest','front_delt','triceps'],eq:'db',inc:2,comp:1,
+  c:['الدكة على زاوية ٣٠° (مش ٤٥ — دي بتشتغل كتف أكتر)','الدمبل ينزل لجنب أعلى الصدر','ضم لوح الكتف زي البنش'],x:'زاوية دكة عالية جدًا فيتحول لتمرين كتف',alt:['incline_bb','incline_machine']},
+incline_bb:{n:'Incline Bench Press',a:'عالي بار',m:['chest','front_delt','triceps'],eq:'bar',inc:2.5,comp:1,
+  c:['زاوية ٣٠°','البار ينزل تحت الترقوة بشوية','الكوع ٤٥°'],x:'إنك ترفع وسطك من الدكة',alt:['incline_db','incline_machine']},
+incline_machine:{n:'Incline Machine Press',a:'ماكينة عالي',m:['chest','front_delt'],eq:'machine',inc:5,comp:1,c:['المسكات على مستوى أعلى الصدر','تحكم في النزول'],x:'السرعة على حساب المدى',alt:['incline_db']},
+cable_fly:{n:'Cable Fly',a:'تفتيح كابل',m:['chest'],eq:'cable',inc:2.5,comp:0,
+  c:['ثني بسيط ثابت في الكوع','افتح لحد ما تحس بفرد في الصدر','اقفل كأنك بتحضن شجرة'],x:'إنك تحولها لضغط وتثني الكوع كتير',alt:['pec_deck']},
+pec_deck:{n:'Pec Deck',a:'بترفلاي',m:['chest'],eq:'machine',inc:5,comp:0,c:['الكتف لتحت ولورا','اعصر الصدر ثانية في النص'],x:'الكتف يطلع لقدام',alt:['cable_fly']},
+ohp:{n:'Overhead Press',a:'ضغط كتف بار واقف',m:['front_delt','side_delt','triceps'],eq:'bar',inc:2.5,comp:1,
+  c:['اشد البطن والمؤخرة كأن حد هيضربك في بطنك','البار يطلع في خط مستقيم والراس ترجع لورا سنة','في الآخر دخّل راسك من تحت البار'],x:'إنك تقوّس ضهرك أوي لورا',alt:['db_shoulder','machine_shoulder']},
+db_shoulder:{n:'Seated DB Shoulder Press',a:'كتف دمبل جالس',m:['front_delt','side_delt','triceps'],eq:'db',inc:2,comp:1,
+  c:['المسند على ٨٠-٩٠°','الدمبل ينزل لمستوى الودن','متخبطش الدمبلز فوق'],x:'نزول قصير',alt:['ohp','machine_shoulder','arnold']},
+machine_shoulder:{n:'Shoulder Press Machine',a:'ماكينة كتف',m:['front_delt','side_delt','triceps'],eq:'machine',inc:5,comp:1,c:['المسكات على مستوى الكتف في البداية','ضهرك لازق'],x:'إنك تفرد الكوع بعنف',alt:['db_shoulder']},
+arnold:{n:'Arnold Press',a:'أرنولد',m:['front_delt','side_delt'],eq:'db',inc:2,comp:1,c:['ابدأ والكفوف ناحيتك','لف وانت طالع'],x:'السرعة',alt:['db_shoulder']},
+lat_raise:{n:'Lateral Raise',a:'رفرفة جانبي',m:['side_delt'],eq:'db',inc:1,comp:0,
+  c:['ارفع بالكوع مش بالإيد','لحد مستوى الكتف بس','ميل بسيط لقدام، ونزول بطيء'],x:'إنك تتمرجح بجسمك وتستخدم وزن تقيل',alt:['cable_lat']},
+cable_lat:{n:'Cable Lateral Raise',a:'رفرفة جانبي كابل',m:['side_delt'],eq:'cable',inc:1.25,comp:0,c:['الكابل من ورا الجسم','ارفع بالكوع'],x:'الهز',alt:['lat_raise']},
+face_pull:{n:'Face Pull',a:'فيس بول',m:['rear_delt','midback'],eq:'cable',inc:2.5,comp:0,
+  c:['الحبل على مستوى الوش','اسحب لناحية جبهتك وافتح الإيدين برة','ثانية ثبات في الآخر'],x:'إنك تسحب لتحت ناحية الصدر',alt:['rear_fly']},
+rear_fly:{n:'Rear Delt Fly',a:'خلفي دمبل/ماكينة',m:['rear_delt'],eq:'machine',inc:2.5,comp:0,c:['افتح لبرة مش لورا','متعصرش لوح الكتف أوي — الشغل على الكتف الخلفي'],x:'وزن تقيل والضهر هو اللي بيشتغل',alt:['face_pull']},
+pushdown:{n:'Triceps Pushdown',a:'تراي كابل بار',m:['triceps'],eq:'cable',inc:2.5,comp:0,
+  c:['الكوع لازق في جنبك ومبيتحركش','افرد للآخر واعصر','طلوع بطيء'],x:'الكوع يطلع لقدام والكتف يشارك',alt:['rope_pd','dips']},
+rope_pd:{n:'Rope Pushdown',a:'تراي حبل',m:['triceps'],eq:'cable',inc:2.5,comp:0,c:['افتح الحبل في الآخر','الكوع ثابت'],x:'الميل على الكابل',alt:['pushdown']},
+oh_tri:{n:'Overhead Cable Extension',a:'تراي خلف الراس كابل',m:['triceps'],eq:'cable',inc:2.5,comp:0,c:['الكوع جنب الراس وثابت','انزل لحد ما تحس بفرد كامل'],x:'الكوع يفتح لبرة',alt:['skull']},
+skull:{n:'Skull Crusher (EZ)',a:'تراي نوم بار EZ',m:['triceps'],eq:'bar',inc:2.5,comp:0,c:['البار ينزل لورا الراس شوية','الدراع ثابت'],x:'إن الكوع يفتح',alt:['oh_tri']},
+dips:{n:'Dips',a:'متوازي',m:['triceps','chest'],eq:'bw',inc:2.5,comp:1,c:['جسمك عمودي للتراي','انزل لحد ما الكوع ٩٠°'],x:'تنزل أوي فتضغط على الكتف',alt:['pushdown']},
+pulldown:{n:'Lat Pulldown',a:'سحب أمامي',m:['lats','biceps'],eq:'cable',inc:2.5,comp:1,
+  c:['مسكة أعرض من الكتف بشوية','اسحب بالكوع لتحت ناحية جيبك','الصدر يطلع للبار وميل بسيط لورا'],x:'إنك تشد بإيدك وترجع بجسمك أوي لورا',alt:['pullup']},
+pullup:{n:'Pull-ups (وزن إضافي)',a:'عقلة — سجّل الوزن الإضافي (0 لو بوزنك)',m:['lats','biceps'],eq:'bw',inc:2.5,comp:1,
+  c:['ابدأ من فرد كامل','الدقن فوق البار','لو مش قادر: استخدم ماكينة المساعدة أو الأستك'],x:'نص عدات',alt:['pulldown']},
+bb_row:{n:'Barbell Row',a:'تجديف بار',m:['midback','lats','biceps'],eq:'bar',inc:2.5,comp:1,
+  c:['انحني لحد ٤٥° والضهر مفرود','اسحب البار لبطنك','متشدش بضهرك السفلي'],x:'إنك تقف وتعمل حركة هز',alt:['cs_row','one_arm_row','machine_row']},
+cs_row:{n:'Chest-Supported Row',a:'تجديف مسنود',m:['midback','lats','rear_delt'],eq:'machine',inc:5,comp:1,c:['صدرك لازق في المسند','اسحب بالكوع لورا','عصر ثانية'],x:'إنك تشيل صدرك من المسند',alt:['bb_row','machine_row']},
+one_arm_row:{n:'One-Arm DB Row',a:'منشار دمبل',m:['lats','midback'],eq:'db',inc:2,comp:1,c:['اسحب الدمبل ناحية الحوض مش الكتف','الضهر مستوي'],x:'لف الجسم',alt:['cs_row']},
+cable_row:{n:'Seated Cable Row',a:'سحب أرضي',m:['midback','lats','biceps'],eq:'cable',inc:2.5,comp:1,c:['صدرك لفوق','اسحب لبطنك وضم لوح الكتف','متتمرجحش لورا'],x:'إنك تشد بضهرك السفلي',alt:['machine_row']},
+machine_row:{n:'Machine Row',a:'ماكينة تجديف',m:['midback','lats'],eq:'machine',inc:5,comp:1,c:['صدرك على المسند','اسحب بالكوع'],x:'السرعة',alt:['cable_row']},
+bb_curl:{n:'Barbell Curl',a:'باي بار',m:['biceps'],eq:'bar',inc:2.5,comp:0,c:['الكوع ثابت جنبك','اطلع واعصر، انزل بطيء'],x:'إنك تهز بضهرك',alt:['ez_curl','db_curl']},
+ez_curl:{n:'EZ-Bar Curl',a:'باي بار EZ',m:['biceps'],eq:'bar',inc:2.5,comp:0,c:['الكوع ثابت','نزول ٢-٣ ثواني'],x:'الهز',alt:['bb_curl','db_curl']},
+db_curl:{n:'DB Curl',a:'باي دمبل',m:['biceps'],eq:'db',inc:1,comp:0,c:['لف الكف لبرة وانت طالع','متتمرجحش'],x:'الهز',alt:['ez_curl']},
+hammer:{n:'Hammer Curl',a:'هامر',m:['biceps','forearms'],eq:'db',inc:1,comp:0,c:['الكف ناحية جسمك','الكوع ثابت'],x:'الهز',alt:['db_curl']},
+preacher:{n:'Preacher Curl',a:'باي ارتكاز',m:['biceps'],eq:'machine',inc:2.5,comp:0,c:['انزل لحد الفرد تقريبًا بس متقفلش الكوع بعنف','اعصر فوق'],x:'نص مدى',alt:['db_curl']},
+squat:{n:'Back Squat',a:'سكوات بار',m:['quads','glutes'],eq:'bar',inc:2.5,comp:1,
+  c:['البار على عضلة الضهر العلوية مش على الرقبة','خد نفس واشد بطنك قبل ما تنزل','الركبة في اتجاه صوابع الرجل وانزل لحد ما الفخذ يبقى موازي على الأقل'],x:'إن الركبة تدخل لجوه أو الكعب يتشال',alt:['hack','goblet','leg_press']},
+hack:{n:'Hack Squat Machine',a:'هاك سكوات',m:['quads','glutes'],eq:'machine',inc:5,comp:1,c:['رجلك في نص المنصة','انزل عميق والضهر لازق'],x:'نص عدات',alt:['squat','leg_press']},
+goblet:{n:'Goblet Squat',a:'جوبلت سكوات',m:['quads','glutes'],eq:'db',inc:2,comp:1,c:['الدمبل على صدرك','الكوع بين الركبتين تحت'],x:'إن الضهر يتقوس',alt:['squat']},
+leg_press:{n:'Leg Press',a:'دفع رجل',m:['quads','glutes'],eq:'machine',inc:10,comp:1,
+  c:['رجلك بعرض الكتف في نص المنصة','انزل لحد ما الركبة ٩٠° أو أعمق من غير ما وسطك يتشال','متقفلش الركبة في الآخر'],x:'وزن كبير ومدى صغير جدًا',alt:['hack']},
+rdl:{n:'Romanian Deadlift',a:'رومانيان ديدليفت',m:['hams','glutes'],eq:'bar',inc:2.5,comp:1,
+  c:['ركبة مثنية سنة وثابتة','ارجع بوسطك لورا كأنك بتقفل باب بمؤخرتك','البار لازق في رجلك، وانزل لحد ما تحس بشد في الخلفي'],x:'إن الضهر يتقوس أو تحولها لسكوات',alt:['db_rdl']},
+db_rdl:{n:'DB Romanian Deadlift',a:'رومانيان دمبل',m:['hams','glutes'],eq:'db',inc:2,comp:1,c:['نفس فكرة البار','الدمبلز قريبة من رجلك'],x:'تقوّس الضهر',alt:['rdl']},
+leg_curl:{n:'Leg Curl',a:'خلفي ماكينة',m:['hams'],eq:'machine',inc:2.5,comp:0,c:['الحوض لازق في الماكينة','اعصر ثانية ونزول بطيء'],x:'إن الوسط يطلع',alt:[]},
+leg_ext:{n:'Leg Extension',a:'أمامي ماكينة',m:['quads'],eq:'machine',inc:2.5,comp:0,c:['المحور على مستوى الركبة','اعصر فوق ثانية'],x:'إنك ترمي الوزن',alt:[]},
+calf:{n:'Standing Calf Raise',a:'سمانة واقف',m:['calves'],eq:'machine',inc:5,comp:0,c:['انزل لتحت للآخر لحد ما تحس بفرد','اطلع على أطراف صوابعك وثبّت ثانية'],x:'عدات سريعة ونص مدى',alt:['seated_calf']},
+seated_calf:{n:'Seated Calf Raise',a:'سمانة جالس',m:['calves'],eq:'machine',inc:5,comp:0,c:['مدى كامل','ثبات تحت وفوق'],x:'السرعة',alt:['calf']}
+};
+
+/* ---------- البرنامج: سيتات × مدى عدات × راحة ---------- */
+const SPLIT=['push','pull','legs','upperA','upperB'];
+const P={
+ push:{n:'PUSH',ar:'صدر · كتف · تراي',c:'var(--push)',sl:[
+   {id:'bench',s:3,lo:6,hi:10,rest:150},{id:'incline_db',s:3,lo:8,hi:12,rest:120},{id:'ohp',s:3,lo:6,hi:10,rest:150},
+   {id:'lat_raise',s:3,lo:12,hi:20,rest:75},{id:'pushdown',s:3,lo:10,hi:15,rest:75},{id:'oh_tri',s:2,lo:10,hi:15,rest:75}]},
+ pull:{n:'PULL',ar:'ظهر · باي · كتف خلفي',c:'var(--pull)',sl:[
+   {id:'pulldown',s:3,lo:8,hi:12,rest:120},{id:'bb_row',s:3,lo:6,hi:10,rest:150},{id:'cable_row',s:3,lo:10,hi:12,rest:120},
+   {id:'face_pull',s:3,lo:12,hi:20,rest:75},{id:'bb_curl',s:3,lo:8,hi:12,rest:75},{id:'hammer',s:2,lo:10,hi:15,rest:75}]},
+ legs:{n:'LEGS',ar:'أمامي · خلفي · جلوتس · سمانة',c:'var(--legs)',sl:[
+   {id:'squat',s:3,lo:5,hi:8,rest:180},{id:'rdl',s:3,lo:8,hi:10,rest:150},{id:'leg_press',s:3,lo:10,hi:15,rest:120},
+   {id:'leg_curl',s:3,lo:10,hi:15,rest:90},{id:'leg_ext',s:2,lo:12,hi:15,rest:75},{id:'calf',s:4,lo:10,hi:15,rest:60}]},
+ upperA:{n:'UPPER A',ar:'أبر قوة — أوزان تقيلة وعدات قليلة',c:'var(--upperA)',sl:[
+   {id:'incline_bb',s:3,lo:5,hi:8,rest:180},{id:'pullup',s:3,lo:5,hi:10,rest:150},{id:'db_shoulder',s:3,lo:6,hi:10,rest:120},
+   {id:'cs_row',s:3,lo:6,hi:10,rest:120},{id:'ez_curl',s:2,lo:8,hi:12,rest:75},{id:'skull',s:2,lo:8,hi:12,rest:75}]},
+ upperB:{n:'UPPER B',ar:'أبر ضخامة — عدات أكتر وضخ',c:'var(--upperB)',sl:[
+   {id:'db_bench',s:3,lo:10,hi:12,rest:120},{id:'one_arm_row',s:3,lo:10,hi:12,rest:90},{id:'cable_fly',s:3,lo:12,hi:15,rest:75},
+   {id:'arnold',s:3,lo:10,hi:12,rest:90},{id:'rear_fly',s:3,lo:15,hi:20,rest:60},{id:'preacher',s:3,lo:10,hi:15,rest:60},{id:'rope_pd',s:2,lo:12,hi:15,rest:60}]}
+};
+
+LIB.machine_lat={n:'Machine Lateral Raise',a:'ماكينة جانبي',m:['side_delt'],eq:'machine',inc:2.5,comp:0,c:['الكتف لتحت وبعيد عن الودن','ارفع بالكوع لحد مستوى الكتف'],x:'إنك ترفع كتفك لفوق (ترابيس)',alt:[]};
+LIB.db_oh_tri={n:'DB Overhead Extension',a:'تراي دمبل خلف الراس',m:['triceps'],eq:'db',inc:1,comp:0,c:['الكوع لفوق وجنب الراس','انزل لورا لحد فرد كامل'],x:'الكوع يفتح لبرة',alt:[]};
+LIB.tbar={n:'T-Bar Row',a:'تي بار',m:['midback','lats'],eq:'machine',inc:2.5,comp:1,c:['صدرك على المسند لو موجود','اسحب للبطن'],x:'هز الجسم',alt:[]};
+LIB.rope_hammer={n:'Rope Hammer Curl',a:'هامر حبل',m:['biceps','forearms'],eq:'cable',inc:2.5,comp:0,c:['الكوع ثابت','الكف ناحية بعض'],x:'الهز',alt:[]};
+LIB.smith_flat={n:'Smith Machine Bench',a:'سميث مستوي',m:['chest','triceps'],eq:'machine',inc:2.5,comp:1,c:['البار ينزل لأسفل الصدر','لوح الكتف مضموم'],x:'البار ينزل على الرقبة',alt:[]};
+LIB.smith_incline={n:'Smith Incline Press',a:'سميث عالي',m:['chest','front_delt'],eq:'machine',inc:2.5,comp:1,c:['زاوية ٣٠°','البار ينزل تحت الترقوة'],x:'زاوية عالية أوي',alt:[]};
+LIB.machine_pulldown={n:'Machine Pulldown',a:'ماكينة سحب علوي',m:['lats','biceps'],eq:'machine',inc:5,comp:1,c:['اسحب بالكوع لتحت','صدرك لفوق'],x:'إنك ترجع بجسمك',alt:[]};
+LIB.machine_curl={n:'Machine Curl',a:'ماكينة باي',m:['biceps'],eq:'machine',inc:2.5,comp:0,c:['الكوع على المحور','اعصر فوق'],x:'نص مدى',alt:[]};
+LIB.cable_curl={n:'Cable Curl',a:'باي كابل',m:['biceps'],eq:'cable',inc:2.5,comp:0,c:['الكوع جنبك','نزول بطيء'],x:'الهز',alt:[]};
+LIB.smith_squat={n:'Smith Squat',a:'سكوات سميث',m:['quads','glutes'],eq:'machine',inc:2.5,comp:1,c:['رجلك قدام البار سنة','انزل لحد الموازي'],x:'الكعب يتشال',alt:[]};
+LIB.lying_curl={n:'Lying Leg Curl',a:'خلفي نايم',m:['hams'],eq:'machine',inc:2.5,comp:0,c:['الحوض لازق','اعصر فوق'],x:'الوسط يطلع',alt:[]};
+LIB.seated_curl={n:'Seated Leg Curl',a:'خلفي قاعد',m:['hams'],eq:'machine',inc:2.5,comp:0,c:['ثبّت الفخذ بالمسند','نزول بطيء'],x:'السرعة',alt:[]};
+
+/* ---------- العضلة + الزاوية (الحركة)، والجهاز اختيارك ---------- */
+const PATS={
+ flat_press:{mu:'صدر',ang:'ضغط بزاوية مستوية',en:'Flat Press · 0°',m:['chest','triceps','front_delt'],comp:1,
+   c:['الدكة/المسند مستوي تمامًا (0°) — الشغل على الصدر كله وخصوصًا الجزء الأوسط','الكوع بزاوية ٤٥° مع الجسم، ولوح الكتف مضموم لورا وتحت','انزل لحد ما تحس بفرد في الصدر وادفع'],x:'إنك تفتح الكوع ٩٠° فالضغط يروح على الكتف',
+   opts:['bench','db_bench','machine_press','smith_flat','pushup']},
+ incline_press:{mu:'صدر علوي',ang:'ضغط بزاوية عالية ٣٠°',en:'Incline Press · 30°',m:['chest','front_delt','triceps'],comp:1,
+   c:['الزاوية ٣٠° (درجتين أو تلاتة في الدكة) — دي اللي بتركّز على الصدر العلوي','لو الزاوية ٤٥° أو أكتر الشغل بيتحول للكتف الأمامي','الوزن ينزل على أعلى الصدر تحت الترقوة'],x:'زاوية عالية أوي فيتحول لتمرين كتف',
+   opts:['incline_db','incline_bb','incline_machine','smith_incline']},
+ chest_fly:{mu:'صدر',ang:'تفتيح (Fly) — الدراع شبه مفرود',en:'Chest Fly',m:['chest'],comp:0,
+   c:['ثني بسيط ثابت في الكوع طول الحركة','افتح لحد ما تحس بفرد، واقفل كأنك بتحضن شجرة','لو كابل: الكابلات على مستوى الكتف أو أعلى سنة'],x:'إنك تثني الكوع كتير فيتحول لضغط',
+   opts:['cable_fly','pec_deck']},
+ vert_press:{mu:'كتف أمامي',ang:'ضغط رأسي — فوق الراس',en:'Vertical Press · 90°',m:['front_delt','side_delt','triceps'],comp:1,
+   c:['الدفع لفوق في خط مستقيم فوق الراس','لو قاعد: المسند ٨٠-٩٠°','البطن مشدودة والضهر مايتقوسش'],x:'إنك تقوّس ضهرك لورا فيتحول لصدر علوي',
+   opts:['ohp','db_shoulder','machine_shoulder','arnold']},
+ lateral:{mu:'كتف جانبي',ang:'رفع جانبي — الدراع لبرة',en:'Lateral Raise',m:['side_delt'],comp:0,
+   c:['ارفع الدراع للجنب لحد مستوى الكتف بس','ارفع بالكوع مش بالإيد، وميل خفيف لقدام','وزن خفيف ونزول بطيء'],x:'الهز واستخدام وزن تقيل',
+   opts:['lat_raise','cable_lat','machine_lat']},
+ tri_down:{mu:'تراي',ang:'فرد لتحت — الدراع جنب الجسم',en:'Pushdown',m:['triceps'],comp:0,
+   c:['الكوع لازق في جنبك ومبيتحركش','افرد للآخر واعصر التراي','بيركّز على الرأس الجانبية'],x:'الكوع يطلع لقدام',
+   opts:['pushdown','rope_pd','dips']},
+ tri_over:{mu:'تراي',ang:'فرد والدراع فوق الراس',en:'Overhead Extension',m:['triceps'],comp:0,
+   c:['الدراع لفوق جنب الراس = فرد للرأس الطويلة للتراي (أكبر جزء فيه)','انزل لورا لحد فرد كامل','الكوع مايفتحش لبرة'],x:'نص مدى',
+   opts:['oh_tri','db_oh_tri','skull']},
+ vert_pull:{mu:'ظهر عريض',ang:'سحب رأسي — من فوق لتحت',en:'Vertical Pull',m:['lats','biceps'],comp:1,
+   c:['اسحب بالكوع لتحت ناحية جيبك','مسكة أعرض من الكتف بشوية','الصدر يطلع لفوق وميل بسيط لورا'],x:'إنك تشد بإيدك وترجع بجسمك أوي',
+   opts:['pulldown','pullup','machine_pulldown']},
+ row_heavy:{mu:'ظهر سميك',ang:'سحب أفقي تقيل — لناحية البطن',en:'Horizontal Row (Heavy)',m:['midback','lats','biceps'],comp:1,
+   c:['اسحب أفقي لناحية بطنك','الكوع قريب من الجسم = ظهر عريض أكتر، الكوع لبرة = منتصف الظهر','ضم لوح الكتف في الآخر'],x:'هز الجسم والشد بالضهر السفلي',
+   opts:['bb_row','cs_row','one_arm_row','machine_row','tbar']},
+ row_mid:{mu:'منتصف الظهر',ang:'سحب أفقي — من قدام لورا',en:'Horizontal Row',m:['midback','lats','biceps'],comp:1,
+   c:['اسحب لناحية البطن والصدر لفوق','ضم لوح الكتف ثانية في الآخر','متتمرجحش لورا'],x:'الشد بالضهر السفلي',
+   opts:['cable_row','machine_row','cs_row','one_arm_row']},
+ rear:{mu:'كتف خلفي',ang:'سحب/تفتيح لورا والكوع عالي',en:'Rear Delt',m:['rear_delt','midback'],comp:0,
+   c:['الكوع على مستوى الكتف','افتح لبرة ولورا','وزن خفيف وتحكّم'],x:'وزن تقيل فالضهر هو اللي بيشتغل',
+   opts:['face_pull','rear_fly']},
+ curl:{mu:'باي',ang:'ثني — الدراع جنب الجسم',en:'Curl',m:['biceps'],comp:0,
+   c:['الكوع ثابت جنب الجسم','اطلع واعصر، انزل بطيء','متهزش بضهرك'],x:'الهز',
+   opts:['bb_curl','ez_curl','db_curl','cable_curl','machine_curl']},
+ curl_front:{mu:'باي',ang:'ثني — الدراع قدام الجسم (ارتكاز)',en:'Preacher Curl',m:['biceps'],comp:0,
+   c:['الدراع على المسند قدامك = تركيز على الباي في الجزء الممدود','انزل لحد الفرد تقريبًا','اعصر فوق'],x:'نص مدى',
+   opts:['preacher','machine_curl']},
+ curl_neutral:{mu:'باي · ساعد',ang:'ثني بقبضة محايدة',en:'Hammer Curl',m:['biceps','forearms'],comp:0,
+   c:['الكف ناحية جسمك (زي ما ماسك شاكوش)','الكوع ثابت'],x:'الهز',
+   opts:['hammer','rope_hammer']},
+ squat_p:{mu:'أمامي · جلوتس',ang:'سكوات — ثني ركبة وورك',en:'Squat Pattern',m:['quads','glutes'],comp:1,
+   c:['الركبة في اتجاه صوابع الرجل','انزل لحد ما الفخذ يبقى موازي للأرض على الأقل','البطن مشدودة والضهر مفرود'],x:'الركبة تدخل لجوه أو الكعب يتشال',
+   opts:['squat','hack','smith_squat','goblet','leg_press']},
+ hinge:{mu:'خلفي · جلوتس',ang:'هينج — الوسط يرجع لورا',en:'Hip Hinge',m:['hams','glutes'],comp:1,
+   c:['الركبة مثنية سنة وثابتة','الحركة من الوسط: ارجع لورا كأنك بتقفل باب بمؤخرتك','الضهر مفرود والوزن قريب من رجلك'],x:'الضهر يتقوس أو تتحول لسكوات',
+   opts:['rdl','db_rdl']},
+ leg_push:{mu:'أمامي',ang:'ضغط رجل',en:'Leg Press',m:['quads','glutes'],comp:1,
+   c:['رجلك في نص المنصة بعرض الكتف','انزل لحد ٩٠° أو أعمق من غير ما الوسط يتشال','متقفلش الركبة في الآخر'],x:'مدى صغير ووزن كبير',
+   opts:['leg_press','hack']},
+ knee_flex:{mu:'خلفي',ang:'ثني ركبة',en:'Leg Curl',m:['hams'],comp:0,
+   c:['الحوض ثابت','اعصر ثانية','نزول بطيء'],x:'الوسط يطلع',
+   opts:['leg_curl','lying_curl','seated_curl']},
+ knee_ext:{mu:'أمامي',ang:'فرد ركبة',en:'Leg Extension',m:['quads'],comp:0,
+   c:['المحور على مستوى الركبة','اعصر فوق ثانية'],x:'ترمي الوزن',
+   opts:['leg_ext']},
+ calf_p:{mu:'سمانة',ang:'رفع كعب',en:'Calf Raise',m:['calves'],comp:0,
+   c:['انزل للآخر لحد ما تحس بفرد','اطلع على أطراف صوابعك وثبّت ثانية','واقف = سمانة كلها، قاعد = العضلة اللي تحت'],x:'عدات سريعة ونص مدى',
+   opts:['calf','seated_calf']}
+};
+const PMAP={push:['flat_press','incline_press','vert_press','lateral','tri_down','tri_over'],
+ pull:['vert_pull','row_heavy','row_mid','rear','curl','curl_neutral'],
+ legs:['squat_p','hinge','leg_push','knee_flex','knee_ext','calf_p'],
+ upperA:['incline_press','vert_pull','vert_press','row_heavy','curl','tri_over'],
+ upperB:['flat_press','row_mid','chest_fly','vert_press','rear','curl_front','tri_down']};
+SPLIT.forEach(t=>P[t].sl.forEach((sl,i)=>{sl.key=t+'_'+i;sl.pat=PMAP[t][i]}));
+
+const TIPS=[
+ 'سر التطور اسمه Progressive Overload: كل جلسة حاول تزوّد عدة واحدة أو وزن صغير. السيستم بيحسبهولك لوحده.',
+ 'العضلة بتكبر وانت نايم مش وانت في الجيم. ٧-٩ ساعات نوم بيفرقوا في القوة والشكل أكتر من أي مكمّل.',
+ 'الفورمة قبل الوزن. لو الحركة باظت في آخر عدات يبقى الوزن تقيل — وقّف السيت.',
+ 'آخر سيت في كل تمرين خليه صعب بجد (فاضل ١-٢ عدة). ده اللي بيبني العضل.',
+ 'متغيّرش التمارين كل أسبوع. الثبات هو اللي بيخليك تشوف أرقامك بتطلع.',
+ 'وزّع البروتين على ٣-٥ وجبات. هدفك موجود في تاب "جسمي وأكلي".',
+ 'الإحماء مش تضييع وقت: سيتات الإحماء اللي بتظهرلك في التمارين الأساسية بتحميك وبتخليك أقوى.',
+ 'التكسير (DOMS) مش مقياس إن التمرينة كانت حلوة. المقياس هو إن أرقامك بتزيد.',
+ 'لو حسيت بألم حاد في مفصل (مش حرقان العضلة) وقّف التمرين ده وجرب البديل من زرار 🔄.',
+ 'الراحة ٢-٣ دقايق بين سيتات التمارين التقيلة بتخليك ترفع أكتر. سيب التايمر يشتغل.',
+ 'صوّر نفسك كل أسبوعين في نفس المكان والإضاءة — الميزان مش بيحكي كل الحكاية.',
+ 'اشرب مية قبل وأثناء التمرين. جفاف بسيط بيقلل أداءك بشكل ملحوظ.'
+];
+
+
+/* ---------- أيقونات جيم (SVG) ---------- */
+const ICP={
+ dumbbell:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+ cal:'<rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18M8 14h2M14 14h2M8 17.5h2"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ food:'<path d="M15.5 3.5a5 5 0 0 1 0 10l-3 3a2 2 0 1 1-2.8-2.8l.3-.3a2 2 0 1 1-2.8-2.8l3-3a5 5 0 0 1 5.3-4.1z"/><path d="M8.5 15.5 5 19"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ whistle:'<circle cx="9" cy="14" r="6"/><path d="M13.5 10H21v4h-3M9 8V5h4"/><circle cx="9" cy="14" r="1.5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>',
+ flame:'<path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5.5 1 1 1.5 2 1.5 3.5C12 9 12 6 12 3z"/>',
+ timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5M19 6.5l1.5-1.5"/>',
+ layers:'<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+ heart:'<path d="M3 12h3.5l2-5 3 10 2.5-7 1.5 2H21"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ muscle:'<path d="M5 18c-1-4 0-8 3-11l2 2-1.5 3c2-1.5 5-2 7-.5 2.5 2 2.5 5.5.5 7.5-3 2.5-8 2-11-1z"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>',
+ scale:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8.5 9a5 5 0 0 1 7 0L13 12"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+ egg:'<path d="M12 3c3.5 0 6.5 6 6.5 10.5a6.5 6.5 0 0 1-13 0C5.5 9 8.5 3 12 3z"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+ swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'
+};
+const ic=(n,c)=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"${c?` style="color:${c}"`:''}>${ICP[n]||''}</svg>`;
+const hic=(n,c)=>`<span class="hi"${c?` style="--hc:${c}"`:''}>${ic(n)}</span>`;
+
+/* ---------- التخزين ---------- */
+const KEY='ziad_coach_v2';let memS=null;
+function blank(){return{v:2,onb:false,prof:{name:'زياد',sex:'m',age:'',height:'',weight:'',goal:'recomp',level:'beg',start:'2026-11-27',days:30},days:{},bw:[],swaps:{},pick:{},custom:{},live:null}}
+function load(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!s){s=blank();try{const o=JSON.parse(localStorage.getItem('ziad_gym_v1'));if(o&&o.days){ // نقل بيانات النسخة القديمة
+    Object.entries(o.days).forEach(([k,d])=>{const n={};if(d.status)n.status=d.status;if(d.type)n.type=d.type;if(d.note)n.note=d.note;
+      if(d.logs){n.sets={};Object.entries(d.logs).forEach(([id,a])=>{n.sets[id]=a.map(x=>({w:x.w,r:x.r,rpe:null,done:true}))})}s.days[k]=n});
+    if(o.settings){s.prof.start=o.settings.start||s.prof.start;s.prof.days=o.settings.days||30}}}catch(e){}}
+  return s;
+}
+let S=load();S.pick=S.pick||{};S.custom=S.custom||{};Object.assign(LIB,S.custom);
+function save(){memS=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- تواريخ ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const kOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pK=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const TK=()=>kOf(new Date());
+const fL=k=>pK(k).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+const fS=k=>pK(k).toLocaleDateString('ar-EG',{day:'numeric',month:'short'});
+const diff=(a,b)=>Math.round((pK(a)-pK(b))/864e5);
+const rangeK=()=>{const st=pK(S.prof.start),o=[];for(let i=0;i<S.prof.days;i++)o.push(kOf(add(st,i)));return o};
+const day=k=>S.days[k]||(S.days[k]={});
+const mmss=s=>`${Math.floor(s/60)}:${pad(Math.max(0,Math.floor(s%60)))}`;
+
+/* ---------- الترتيب Push→Pull→Legs→Upper→Upper (الغياب والراحة مبيحركوش الدور) ---------- */
+function trainedKeys(){return Object.keys(S.days).filter(k=>S.days[k].status==='trained').sort()}
+function rotation(){const a={};let i=0;for(const k of trainedKeys()){const o=S.days[k].type;const t=o&&P[o]?o:SPLIT[i%5];a[k]=t;i=SPLIT.indexOf(t)+1}return{a,next:SPLIT[i%5]}}
+function autoType(k){let i=0;for(const x of trainedKeys()){if(x>=k)break;const o=S.days[x].type;const t=o&&P[o]?o:SPLIT[i%5];i=SPLIT.indexOf(t)+1}return SPLIT[i%5]}
+function typeFor(k){const o=(S.days[k]||{}).type;return o&&P[o]?o:autoType(k)}
+const picked=sl=>S.pick[sl.key]&&LIB[S.pick[sl.key]]?S.pick[sl.key]:null;
+const actual=sl=>picked(sl)||sl.id;
+const PT=sl=>PATS[sl.pat];
+
+/* ---------- محرك المدرب: التطور التدريجي ---------- */
+const e1=(w,r)=>r>0?w*(1+r/30):0;
+function rnd(w,eq){const st=eq==='bar'||eq==='machine'||eq==='cable'?2.5:eq==='db'?1:1.25;return Math.max(0,Math.round(w/st)*st)}
+function sessions(id){
+  const o=[];Object.keys(S.days).sort().forEach(k=>{const a=((S.days[k].sets||{})[id]||[]).filter(s=>s.done&&+s.r>0&&s.w!==''&&s.w!=null);
+    if(!a.length)return;let top=0,vol=0,best=0;a.forEach(s=>{const w=+s.w,r=+s.r;top=Math.max(top,w);vol+=w*r;best=Math.max(best,e1(w,r))});
+    o.push({k,top,vol,e1rm:best,sets:a,topReps:Math.max(...a.filter(s=>+s.w===top).map(s=>+s.r))})});return o}
+const before=(id,k)=>sessions(id).filter(s=>s.k<k);
+const bestBefore=(id,k)=>before(id,k).reduce((m,s)=>Math.max(m,s.top),0);
+function suggest(sl,k){
+  const id=actual(sl),L=LIB[id],h=before(id,k),inc=L.inc;
+  if(!h.length)return{first:1,w:'',r:sl.hi,msg:`<b>جلسة معايرة 🎯</b> أول مرة تلعب التمرين ده. اختار وزن تقدر تعمل بيه <b>${sl.hi}</b> عدة وفاضل عندك ٢-٣ عدات في الخزان. متتقلش — المرة الجاية السيستم هيقولك تعمل إيه بالظبط.`};
+  const last=h[h.length-1],prev=h[h.length-2],top=last.top,tops=last.sets.filter(s=>+s.w===top),minR=Math.min(...tops.map(s=>+s.r));
+  const failed=last.sets.some(s=>s.rpe===10);
+  if(tops.length>=Math.min(sl.s,2)&&minR>=sl.hi&&!failed){
+    if(L.eq==='bw'&&inc===0)return{w:top,r:sl.hi+2,up:1,msg:`🔼 قفلت المدى — زوّد عدتين.`};
+    const w=rnd(top+inc,L.eq);
+    return{w,r:sl.lo,up:1,msg:`<b>🔼 وقت تزوّد!</b> عملت ${sl.hi} عدة في كل السيتات بـ ${top}kg. النهارده <b>${w}kg</b> واشتغل على ${sl.lo} عدات.${L.eq==='bw'?' (حزام أوزان أو دمبل بين رجليك، أو قلّل المساعدة)':''}`}}
+  if(minR<sl.lo){
+    const pt=prev&&prev.top===top?Math.min(...prev.sets.filter(s=>+s.w===top).map(s=>+s.r)):99;
+    if(pt<sl.lo){const w=rnd(top*.9,L.eq);return{w,r:Math.max(sl.lo,sl.hi-2),warn:1,msg:`<b>⚠️ الوزن وقف معاك جلستين.</b> نزّل لـ <b>${w}kg</b> (−10%) واشتغل بفورمة نضيفة. ده مش رجوع لورا — ده تكتيك عشان تكسره بعد كده.`}}
+    return{w:top,r:sl.lo,msg:`ثبّت <b>${top}kg</b>. آخر مرة أقل سيت كان ${minR} عدات — هدفك توصل <b>${sl.lo}</b> في كل السيتات.`}}
+  const tr=Math.min(sl.hi,minR+1);
+  return{w:top,r:tr,msg:`نفس الوزن <b>${top}kg</b> — هدفك <b>${tr}</b> عدات أو أكتر في كل سيت (آخر مرة أقل سيت ${minR}). لما توصل ${sl.hi} في الكل هنزوّد الوزن.`};
+}
+function readyScore(d){const r=d&&d.ready;if(!r||!r.sleep||!r.energy||!r.sore)return null;return(r.sleep+r.energy+(6-r.sore))/3}
+function warmups(w,L){
+  if(!L.comp||!(w>0))return[];
+  if(L.eq==='bar'){const a=[{w:20,r:10,t:'البار فاضي'}];[[.5,8],[.7,4],[.85,2]].forEach(([p,r])=>{const x=rnd(w*p,'bar');if(x>20&&x<w)a.push({w:x,r})});return a}
+  return[[.5,10],[.75,5]].map(([p,r])=>({w:rnd(w*p,L.eq),r})).filter(x=>x.w>0&&x.w<w);
+}
+
+/* ---------- واجهة: تنقّل ---------- */
+let tab='home';
+function go(t){tab=t;document.querySelectorAll('.bnav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));render();window.scrollTo(0,0)}
+function render(){({home:vHome,cal:vCal,prog:vProg,body:vBody,lib:vLib})[tab]();$('#topSub').textContent=`مدربك الشخصي يا ${S.prof.name||'زياد'}`}
+
+/* ---------- النهارده ---------- */
+function vHome(){
+  const tk=TK(),ks=rangeK(),d=S.days[tk]||{},rot=rotation(),idx=ks.indexOf(tk);
+  const trainedToday=d.status==='trained';
+  const type=trainedToday?rot.a[tk]:typeFor(tk),W=P[type];
+  let eyebrow=idx>=0?`اليوم ${idx+1} من ${ks.length} · ${fL(tk)}`:tk<ks[0]?`الاشتراك يبدأ ${fL(ks[0])} — باقي ${diff(ks[0],tk)} يوم`:`${fL(tk)} · الاشتراك خلص`;
+  const live=S.live&&S.live.k===tk;
+  const exl=W.sl.map((sl,i)=>{const pk=picked(sl),pt=PT(sl);
+    if(!pk)return`<div><span class="xr"><span class="xi">${i+1}</span><span class="xn"><b class="pn">${pt.mu} · ${pt.ang}</b><small class="mu">${sl.s} × ${sl.lo}-${sl.hi} · ${pt.en}</small></span></span><span class="xa"><button class="pickb" onclick="pickSheet('${type}',${i})">${ic('dumbbell')}اختار الجهاز</button><button class="infob" onclick="exInfo('${type}',${i})">${ic('info')}شرح</button></span></div>`;
+    const L=LIB[pk],sg=suggest(sl,tk);const tg=sg.first?'معايرة':`${sg.w}kg × ${sg.r}`;
+    return`<div><span class="xr"><span class="xi">${i+1}</span><span class="xn"><small class="pt">${pt.mu} · ${pt.ang}</small><b>${L.n}</b><small class="mu">${sl.s} × ${sl.lo}-${sl.hi} · <a class="chg" onclick="pickSheet('${type}',${i})">تغيير الجهاز</a></small></span></span><span class="xa"><span class="tg">${sg.up?'🔼 ':sg.warn?'⚠️ ':''}${tg}</span><button class="infob" onclick="exInfo('${type}',${i})" title="شرح التمرين">${ic('info')}شرح</button></span></div>`}).join('');
+  const unp=W.sl.filter(sl=>!picked(sl)).length;
+  const totSets=W.sl.reduce((a,sl)=>a+sl.s,0),estMin=Math.round(W.sl.reduce((a,sl)=>a+sl.s*(sl.rest+45),0)/60/5)*5+10;
+  let h=`<section class="card hero" style="--wc:${W.c}">
+    <div class="eyebrow">${eyebrow}</div>
+    <div class="eyebrow" style="margin-top:8px">${trainedToday?'✅ خلصت تمرينة النهارده':d.status==='rest'?'😴 النهارده راحة — دي التمرينة الجاية':'تمرينة النهارده'}</div>
+    <span class="wm">${ic('dumbbell')}</span>
+    <div class="wbig">${W.n}</div><div class="wsub">${W.ar}</div>
+    <div class="hstats"><span>${ic('dumbbell')}${W.sl.length} تمارين</span><span>${ic('layers')}${totSets} سيت</span><span>${ic('timer')}~${estMin} دقيقة</span></div>
+    <div class="chips">${[...new Set(W.sl.map(sl=>PT(sl).m[0]))].map(m=>`<span class="chip">${MUS[m]}</span>`).join('')}</div>
+    ${unp?`<div class="pickhint">${ic('dumbbell')}<span>البرنامج بيحددلك <b>العضلة والزاوية</b>، و<b>الجهاز اختيارك إنت</b>. اختار ${unp===W.sl.length?'الأجهزة':'الباقي ('+unp+')'} من «اختار الجهاز» — أو من جوه التمرينة وانت في الجيم.</span></div>`:''}
+    <div class="exl">${exl}</div>
+    ${trainedToday?`<div class="row"><button class="btn block" onclick="openSession('${tk}')">✏️ راجع / عدّل التمرينة</button></div>
+      <p class="mu" style="font-size:13px;margin-top:10px">الجاية: <b style="color:${P[rot.next].c}">${P[rot.next].n}</b></p>`
+     :`<button class="btn lime block" style="padding:16px;font-size:16px" onclick="startFlow('${tk}')">${live?`${ic('play')} كمّل التمرينة`:`${ic('play')} ابدأ التمرينة`}</button>`}
+    <div class="rot">${SPLIT.map(s=>`<span class="${s===type?'on':''}" style="${s===type?'background:'+P[s].c:''}">${P[s].n}</span>`).join('')}</div>
+  </section>`;
+  h+=`<section class="card coachc"><div class="coach"><div class="av">${ic('whistle')}</div><div><b style="font-size:13px">كلمة الكوتش</b><p>${coachMsg()}</p></div></div></section>`;
+  if(!trainedToday&&d.status!=='rest') h+=readyCard(tk);
+  h+=statsCard()+volCard();
+  $('#view').innerHTML=h;
+}
+function coachMsg(){
+  const tk=TK(),ks=rangeK(),d=S.days[tk]||{},y=S.days[kOf(add(new Date(),-1))]||{},y2=S.days[kOf(add(new Date(),-2))]||{};
+  const tips=TIPS[(pK(tk).getDate()+pK(tk).getMonth())%TIPS.length];
+  if(tk<ks[0])return`فاضل ${diff(ks[0],tk)} يوم ونبدأ. جهّز: جزمة مريحة، فوطة، زجاجة مية، ونام بدري ليلة أول يوم. أول أسبوع كله <b>معايرة</b> — هدفنا نعرف أوزانك الحقيقية من غير إصابات. ${tips}`;
+  if(d.status==='trained')return`عاش يا ${S.prof.name} 💪 دلوقتي دور الأكل والنوم: وجبة فيها بروتين خلال ساعتين، ونام بدري. العضلة بتتبني النهارده بالليل.`;
+  if(y.status==='missed'&&y2.status==='missed')return`غبت يومين ورا بعض. مفيش مشكلة خالص — الترتيب مستنيك زي ما هو. النهارده ارجع ولو بنص المجهود، الأهم إنك متكسرش العادة.`;
+  if(y.status==='missed')return`امبارح فات. النهارده يوم جديد — الالتزام مش إنك متغيبش أبدًا، الالتزام إنك متغيبش مرتين ورا بعض. ${tips}`;
+  const rs=readyScore(d);
+  if(rs!==null&&rs<=2.3)return`جسمك تعبان النهارده — هشيل سيت من كل تمرين وتلعب بنفس الأوزان من غير ما تضغط للفشل. التمرين الخفيف أحسن ١٠٠ مرة من الغياب.`;
+  if(rs!==null&&rs>=4)return`جاهزيتك عالية 🔥 النهارده يوم مناسب تكسر رقم. ركّز في أول تمرين وخلّي آخر سيت فيه يبقى صعب بجد.`;
+  return tips;
+}
+function readyCard(k){
+  const r=(S.days[k]||{}).ready||{};
+  const q=(key,lbl,lo,hi)=>`<div class="q"><span>${lbl}<br><small class="mu">${lo} ← ${hi}</small></span><div class="opts" style="direction:ltr">${[1,2,3,4,5].map(n=>`<button class="${r[key]===n?'on':''}" onclick="setReady('${k}','${key}',${n})">${n}</button>`).join('')}</div></div>`;
+  return`<section class="card"><h3>${hic('heart','var(--bad)')}جاهزيتك النهارده <span class="r">الكوتش هيظبط التمرينة على حسبها</span></h3><div class="ready">
+    ${q('sleep','نمت كويس؟','وحش','ممتاز')}${q('energy','طاقتك؟','واطية','عالية')}${q('sore','تكسير/وجع عضلات؟','مفيش','جامد')}</div></section>`;
+}
+function setReady(k,key,n){const d=day(k);d.ready=d.ready||{};d.ready[key]=n;save();if(window._readyInSheet===k)startFlowSheet(k);else render()}
+function statsCard(){
+  const ks=rangeK(),tk=TK();let tr=0,re=0,mi=0;ks.forEach(k=>{const s=(S.days[k]||{}).status;if(s==='trained')tr++;if(s==='rest')re++;if(s==='missed')mi++});
+  let st=0,d=new Date();if(!(S.days[TK()]||{}).status)d=add(d,-1);while(['trained','rest'].includes((S.days[kOf(d)]||{}).status)){st++;d=add(d,-1)}
+  const i=ks.indexOf(tk),passed=tk<ks[0]?0:i<0?ks.length:i+1;
+  return`<section class="card"><h3>${hic('chart')}الاشتراك <span class="r">${passed}/${ks.length} يوم</span></h3>
+   <div class="grid4"><div class="stat"><span class="num" style="color:var(--g)">${tr}</span><small>تمرين</small></div>
+   <div class="stat"><span class="num" style="color:var(--o)">${re}</span><small>راحة</small></div>
+   <div class="stat"><span class="num" style="color:var(--r)">${mi}</span><small>غياب</small></div>
+   <div class="stat"><span class="num">${st}</span><small>🔥 ستريك</small></div></div>
+   <div class="bb"><i style="width:${passed/ks.length*100}%"></i></div></section>`;
+}
+function weekVol(){
+  const v={};Object.keys(MUS).forEach(m=>v[m]=0);const from=kOf(add(new Date(),-6));
+  Object.keys(S.days).filter(k=>k>=from&&k<=TK()).forEach(k=>Object.entries(S.days[k].sets||{}).forEach(([id,a])=>{const L=LIB[id];if(!L)return;const n=a.filter(s=>s.done).length;L.m.forEach((m,i)=>v[m]+=n*(i===0?1:.5))}));return v;
+}
+function volCard(){
+  const v=weekVol(),lo=S.prof.level==='beg'?8:10,hi=S.prof.level==='beg'?14:20,mx=hi+6;
+  const show=['chest','lats','midback','side_delt','rear_delt','biceps','triceps','quads','hams','glutes','calves'];
+  return`<section class="card"><h3>${hic('muscle','var(--sx)')}حجم التمرين آخر ٧ أيام <span class="r">الهدف ${lo}-${hi} سيت/عضلة</span></h3><div class="vol">
+  ${show.map(m=>{const x=Math.round(v[m]*10)/10,c=x>=lo&&x<=hi?'var(--g)':x>hi?'var(--o)':'var(--lime)';
+    return`<div><span>${MUS[m]}</span><div class="vbar" style="--lo:${lo/mx*100}%;--hi:${hi/mx*100}%"><i style="width:${Math.min(100,x/mx*100)}%;background:${c}"></i></div><span class="num" style="font-size:16px">${x}</span></div>`}).join('')}
+  </div><p class="mu" style="font-size:11px">المنطقة الفاتحة في كل شريط = الحجم المثالي. أخضر = تمام، برتقالي = زيادة.</p></section>`;
+}
+
+/* ---------- جلسة التمرين (الوضع المباشر) ---------- */
+function startFlow(k){
+  if(S.live&&S.live.k===k)return openSession(k);
+  const d=S.days[k]||{};
+  if(k===TK()&&readyScore(d)===null)return startFlowSheet(k);
+  openSession(k);
+}
+function initSets(k){
+  const d=day(k),W=P[typeFor(k)];d.sets=d.sets||{};const rs=readyScore(d),low=rs!==null&&rs<=2.3;
+  W.sl.forEach(sl=>{if(!picked(sl))return;const id=actual(sl);if(d.sets[id]&&d.sets[id].length)return;const sg=suggest(sl,k);const n=Math.max(2,sl.s-(low?1:0));
+    d.sets[id]=Array.from({length:n},()=>({w:sg.w,r:sg.r,rpe:null,done:false}))});
+}
+function openSession(k){
+  if(!S.live||S.live.k!==k)S.live={k,start:Date.now(),idx:0};
+  initSets(k);save();$('#session').classList.add('show');document.body.style.overflow='hidden';renderSession();
+}
+function closeSession(){$('#session').classList.remove('show');document.body.style.overflow='';render()}
+function goEx(i){S.live.idx=i;save();renderSession();$('.s-body').scrollTop=0}
+function renderSession(){
+  const L=S.live;if(!L)return;const k=L.k,d=day(k),type=typeFor(k),W=P[type],sl=W.sl[Math.min(L.idx,W.sl.length-1)],id=actual(sl),E=LIB[id];
+  if(!picked(sl))return renderPickInSession(type,L.idx,W,sl,d);
+  d.sets=d.sets||{};if(!d.sets[id])initSets(k);const sets=d.sets[id],sg=suggest(sl,k),best=bestBefore(id,k);
+  const dots=W.sl.map((x,i)=>{const a=picked(x)?(d.sets[actual(x)]||[]):[];const ok=a.length&&a.every(s=>s.done);return`<button class="${i===L.idx?'cur':''} ${ok?'ok':''}" onclick="goEx(${i})">${ok?'✓':i+1}</button>`}).join('');
+  const ww=+(sets[0]&&sets[0].w)||+sg.w||0,wu=warmups(ww,E),wd=(d.wu||{})[id]||[];
+  const isLast=L.idx===W.sl.length-1;
+  $('#session').innerHTML=`
+   <div class="s-top"><button class="ibtn" onclick="closeSession()">✕</button>
+     <div class="ttl"><b style="color:${W.c}">${W.n}</b><small>${k===TK()?'النهارده':fL(k)} · <span id="elapsed" class="num">0:00</span></small></div>
+     <button class="btn sm" onclick="finishSession()">إنهاء ✓</button></div>
+   <div class="s-dots">${dots}</div>
+   <div class="s-body">
+     <div class="mu" style="font-size:12px">تمرين ${L.idx+1} من ${W.sl.length} · ${E.m.map(m=>MUS[m]).join(' · ')}</div>
+     <div class="patl">${PT(sl).mu} · ${PT(sl).ang}</div>
+     <div class="exname">${E.n}</div><div class="mu" style="font-size:13px">${E.a}</div>
+     <div class="target"><span>🎯 ${sl.s} سيت × ${sl.lo}-${sl.hi} عدة</span><span>⏱️ راحة ${mmss(sl.rest)}</span>${best?`<span>🏆 أفضل: ${best}kg</span>`:''}</div>
+     <div class="sug ${sg.warn?'warn':''}">${sg.first?'':`<b class="big">${sg.w}kg × ${sg.r}</b>`}${sg.msg}</div>
+     <div class="tools">
+       <button class="btn sm" onclick="this.parentElement.nextElementSibling.classList.toggle('show')">📖 الطريقة الصح</button>
+       <button class="btn sm" onclick="pickSheet('${type}',${L.idx})">🔄 غيّر الجهاز</button>
+       ${E.eq==='bar'?`<button class="btn sm" onclick="plateSheet(${ww||60})">🧮 أركّب كام طارة؟</button>`:''}
+     </div>
+     <div class="cues"><b>إزاي تلعبه:</b><ol>${E.c.map(c=>`<li>${c}</li>`).join('')}</ol><b style="color:var(--o)">❌ الغلط الشائع:</b> ${E.x}</div>
+     ${wu.length?`<div class="wu"><b style="font-size:13px">🔥 سيتات الإحماء</b> <small class="mu">(مبتتحسبش في الحجم)</small>
+       ${wu.map((w,i)=>`<label class="it"><input type="checkbox" ${wd[i]?'checked':''} onchange="setWu('${id}',${i},this.checked)"><span class="num" style="font-size:20px">${w.w}kg × ${w.r}</span><small class="mu">${w.t||''}</small></label>`).join('')}</div>`
+       :!E.comp?`<p class="mu" style="font-size:12px;margin-bottom:10px">💡 تمرين عزل: سيت إحماء خفيف ١٥ عدة كفاية.</p>`:''}
+     <div id="setsBox">${sets.map((s,i)=>setRow(id,s,i,sl,best)).join('')}</div>
+     <button class="btn block sm" style="border-style:dashed;margin-top:4px" onclick="addSet('${id}')">+ سيت زيادة</button>
+   </div>
+   <div class="s-nav"><div class="in">
+     <button class="btn" ${L.idx===0?'disabled style="opacity:.4"':''} onclick="goEx(${L.idx-1})">→ السابق</button>
+     ${isLast?`<button class="btn lime block" onclick="finishSession()">🏁 إنهاء التمرينة</button>`:`<button class="btn lime block" onclick="goEx(${L.idx+1})">التمرين الجاي ←</button>`}
+   </div></div>`;
+  tickElapsed();
+}
+function setRow(id,s,i,sl,best){
+  const pr=s.done&&best>0&&+s.w>best;
+  const rir=[[7,'سهل (٣+)'],[8,'متوسط (٢)'],[9,'صعب (١)'],[10,'فشل']];
+  return`<div class="setc ${s.done?'done':''}" id="set_${i}">
+    <div class="top1"><div class="idx">${i+1}</div>
+      <div><input type="number" inputmode="decimal" step="0.5" value="${s.w??''}" placeholder="kg" oninput="setV('${id}',${i},'w',this.value)"><div class="lbl">كيلو</div></div>
+      <div><input type="number" inputmode="numeric" value="${s.r??''}" placeholder="${sl.lo}-${sl.hi}" oninput="setV('${id}',${i},'r',this.value)"><div class="lbl">عدات${pr?' <span class="prb">PR</span>':''}</div></div>
+      <button class="chk" onclick="toggleDone('${id}',${i})">${s.done?'✓':'○'}</button></div>
+    <div class="rir">${rir.map(([v,t])=>`<button class="${s.rpe===v?'on':''}" onclick="setRpe('${id}',${i},${v})">${t}</button>`).join('')}</div>
+    ${i===0?'':''}<div style="display:flex;justify-content:flex-end"><button class="mu" style="font-size:11px;margin-top:6px" onclick="delSet('${id}',${i})">حذف السيت</button></div>
+  </div>`;
+}
+function curSl(){const W=P[typeFor(S.live.k)];return W.sl[S.live.idx]}
+function setV(id,i,f,v){const d=day(S.live.k);d.sets[id][i][f]=v===''?'':+v;save()}
+function setRpe(id,i,v){const d=day(S.live.k);const s=d.sets[id][i];s.rpe=s.rpe===v?null:v;save();renderSession()}
+function setWu(id,i,c){const d=day(S.live.k);d.wu=d.wu||{};d.wu[id]=d.wu[id]||[];d.wu[id][i]=c;save()}
+function addSet(id){const a=day(S.live.k).sets[id];const p=a[a.length-1]||{w:'',r:''};a.push({w:p.w,r:p.r,rpe:null,done:false});save();renderSession()}
+function delSet(id,i){const a=day(S.live.k).sets[id];if(a.length<=1){toast('لازم يفضل سيت واحد على الأقل');return}a.splice(i,1);save();renderSession()}
+function toggleDone(id,i){
+  const k=S.live.k,s=day(k).sets[id][i],E=LIB[id];
+  if(!s.done){
+    if(!(+s.r>0)){toast('اكتب عدد العدات الأول');return}
+    if((s.w===''||s.w==null)&&E.eq!=='bw'){toast('اكتب الوزن الأول');return}
+    if(E.eq==='bw'&&(s.w===''||s.w==null))s.w=0;
+    s.done=true;const b=bestBefore(id,k);if(b>0&&+s.w>b)toast(`🏆 رقم قياسي جديد! ${s.w}kg`);
+    const a=day(k).sets[id],sl=curSl();
+    if(a.every(x=>x.done)){restStart(Math.min(sl.rest,120),'خلصت التمرين ✓','جهّز التمرين الجاي')}else restStart(sl.rest,`راحة قبل سيت ${a.findIndex(x=>!x.done)+1}`,'خد نفسك واشرب مية');
+  }else s.done=false;
+  save();renderSession();
+}
+function finishSession(){
+  const k=S.live.k,d=day(k);let n=0;Object.values(d.sets||{}).forEach(a=>n+=a.filter(s=>s.done).length);
+  if(!n){$('#sheet').innerHTML=`<div class="sh"><h2>لسه مسجلتش ولا سيت</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>
+    <p class="mu" style="margin-bottom:14px">علّم ✓ على السيتات اللي خلصتها. عاوز تقفل الجلسة من غير حفظ؟</p>
+    <button class="btn block" onclick="S.live=null;save();closeSheet();closeSession()">اقفل من غير حفظ</button>`;$('#ov').classList.add('show');return}
+  const dur=Math.round((Date.now()-S.live.start)/60000);let vol=0;const prs=[];
+  Object.keys(d.sets).forEach(id=>{d.sets[id]=d.sets[id].filter(s=>s.done);if(!d.sets[id].length){delete d.sets[id];return}
+    let top=0;d.sets[id].forEach(s=>{vol+=(+s.w||0)*(+s.r);top=Math.max(top,+s.w)});const b=bestBefore(id,k);if(b>0&&top>b)prs.push(`${LIB[id].n}: ${b} ← ${top}kg`)});
+  d.status='trained';if(!d.dur||dur<300)d.dur=dur;S.live=null;restStop();save();closeSession();
+  const rot=rotation();
+  $('#sheet').innerHTML=`<div style="text-align:center"><div style="font-size:56px">🏆</div><h2 style="font-size:22px;font-weight:900">عاش يا ${S.prof.name}!</h2><p class="mu">خلصت تمرينة ${P[rot.a[k]].n}</p></div>
+   <div class="sum-big"><div><span class="num">${n}</span><small>سيت</small></div><div><span class="num">${vol>=1000?(vol/1000).toFixed(1)+'t':Math.round(vol)}</span><small>حجم (kg)</small></div><div><span class="num">${d.dur}</span><small>دقيقة</small></div></div>
+   ${prs.length?`<div class="card" style="border-color:var(--lime)"><h3>🔥 أرقام قياسية جديدة</h3>${prs.map(p=>`<div style="font-size:13px;padding:4px 0;direction:ltr;text-align:right">${p}</div>`).join('')}</div>`:''}
+   <p style="font-size:14px;line-height:1.8;margin:10px 0">🍗 كُل وجبة فيها بروتين خلال ساعتين، واشرب مية كتير، ونام بدري.<br>التمرينة الجاية: <b style="color:${P[rot.next].c}">${P[rot.next].n}</b></p>
+   <button class="btn lime block" onclick="closeSheet()">تمام</button>`;
+  $('#ov').classList.add('show');
+}
+let elT=null;function tickElapsed(){clearInterval(elT);elT=setInterval(()=>{const e=$('#elapsed');if(!e||!S.live){clearInterval(elT);return}e.textContent=mmss((Date.now()-S.live.start)/1000)},1000);const e=$('#elapsed');if(e&&S.live)e.textContent=mmss((Date.now()-S.live.start)/1000)}
+
+
+/* شرح التمرين */
+function exInfo(type,i){
+  const sl=P[type].sl[i],pt=PT(sl),pk=picked(sl),W=P[type],k=TK();
+  const E=pk?LIB[pk]:null,sg=pk?suggest(sl,k):null,best=pk?bestBefore(pk,k):0;
+  const cues=pk?E.c:pt.c,mist=pk?E.x:pt.x;
+  $('#sheet').innerHTML=`<div class="sh"><h2>شرح التمرين</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>
+   <div class="xhead" style="--xc:${W.c}"><span class="wm">${ic('dumbbell')}</span>
+     <div class="patl" style="position:relative">${pt.mu} · ${pt.en}</div>
+     <h2 style="direction:rtl;text-align:right;font-family:Cairo">${pt.ang}</h2>
+     ${pk?`<div style="position:relative;font-weight:800;margin-top:4px">${ic('dumbbell',W.c)} اخترت: <span style="direction:ltr;display:inline-block">${E.n}</span> <span class="mu">(${E.a})</span></div>`:`<div class="mu" style="position:relative;font-weight:700;margin-top:4px">لسه مختارتش الجهاز</div>`}
+     <div class="chips" style="margin-top:10px;position:relative">${pt.m.map((m,j)=>`<span class="chip" style="${j===0?`border-color:${W.c};color:${W.c}`:''}">${MUS[m]}${j===0?' · أساسي':''}</span>`).join('')}${pk?`<span class="tag">${EQ[E.eq]}</span>`:''}<span class="tag">${pt.comp?'تمرين مركّب':'تمرين عزل'}</span></div></div>
+   <div class="xt" style="--xc:${W.c}"><div><b>${sl.s} × ${sl.lo}-${sl.hi}</b><small>سيت × عدات</small></div><div><b>${mmss(sl.rest)}</b><small>راحة</small></div><div><b>${best?best+'kg':'—'}</b><small>أفضل وزن</small></div></div>
+   ${pk?`<div class="sug ${sg.warn?'warn':''}">${sg.first?'':`<b class="big">${sg.w}kg × ${sg.r}</b>`}${sg.msg}</div>`:''}
+   <h3 style="font-size:16px;font-weight:800;margin:14px 0 4px;display:flex;gap:8px;align-items:center">${hic('book',W.c)}الزاوية والطريقة الصح</h3>
+   <div class="xsteps" style="--xc:${W.c}">${pt.c.map(c=>`<div>${c}</div>`).join('')}${pk&&E.c?E.c.filter(c=>!pt.c.includes(c)).slice(0,2).map(c=>`<div>${c}</div>`).join(''):''}<div>تحكّم في النزول (٢-٣ ثواني) وخد نفسك وانت طالع — متخليش الوزن يقع.</div></div>
+   <div class="callx warn"><span class="ci">❌</span><div><b>الغلط الشائع:</b> ${mist}</div></div>
+   <div class="callx tip"><span class="ci">🔥</span><div>${pt.comp?'<b>الإحماء:</b> قبل السيتات الأساسية هتلاقي سيتات إحماء محسوبة جوه التمرينة (٥٠٪ ← ٧٠٪ ← ٨٥٪ من الوزن).':'<b>الإحماء:</b> سيت واحد خفيف ١٥ عدة كفاية، وركّز في الإحساس بالعضلة مش في الوزن.'} آخر سيت خليه صعب بجد (فاضل ١-٢ عدة).</div></div>
+   <h3 style="font-size:16px;font-weight:800;margin:16px 0 8px;display:flex;gap:8px;align-items:center">${hic('dumbbell','var(--s2)')}أجهزة تنفع للزاوية دي</h3>
+   <div class="chips">${pt.opts.filter(a=>LIB[a]).map(a=>`<span class="chip" style="${a===pk?`border-color:${W.c};color:${W.c}`:''}">${LIB[a].n} · ${EQ[LIB[a].eq]}</span>`).join('')}</div>
+   <button class="btn ${pk?'':'lime'} block" style="margin-top:12px" onclick="pickSheet('${type}',${i})">${ic('dumbbell')} ${pk?'غيّر الجهاز':'اختار الجهاز'}</button>
+   ${pk?`<button class="btn lime block" style="margin-top:10px" onclick="closeSheet()">فهمت 💪</button>`:''}`;
+  $('#ov').classList.add('show');
+}
+
+/* اختيار الجهاز — البرنامج بيحدد العضلة والزاوية والجهاز اختيارك */
+function pickOptsHTML(type,i){
+  const sl=P[type].sl[i],pt=PT(sl),pk=picked(sl);
+  const customs=Object.keys(S.custom).filter(id=>S.custom[id].pat===sl.pat);
+  const ids=[...pt.opts,...customs].filter((v,j,a)=>LIB[v]&&a.indexOf(v)===j);
+  return `<div class="popts">${ids.map(id=>{const e=LIB[id],n=sessions(id).length;return`<button class="popt ${id===pk?'on':''}" onclick="doPick('${type}',${i},'${id}')">
+     <span class="pe">${ic('dumbbell')}</span><span class="pt2"><b>${e.n}</b><small>${e.a} · ${EQ[e.eq]}${n?` · ${n} جلسة`:''}</small></span>${id===pk?'<span class="ok">✓</span>':''}</button>`}).join('')}</div>
+   <details class="custom"><summary>${ic('dumbbell')} جهاز تاني مش في القايمة؟ اكتب اسمه</summary>
+     <div class="grid2" style="margin-top:10px"><input id="cuN" placeholder="اسم الجهاز/التمرين"><select id="cuE">${Object.entries(EQ).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
+     <button class="btn lime block" style="margin-top:8px" onclick="addCustom('${type}',${i})">ضيفه واختاره</button></details>`;
+}
+function pickSheet(type,i){
+  const sl=P[type].sl[i],pt=PT(sl),W=P[type];
+  $('#sheet').innerHTML=`<div class="sh"><h2>اختار الجهاز</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>
+   <div class="xhead" style="--xc:${W.c}"><span class="wm">${ic('dumbbell')}</span><div class="patl" style="position:relative">${pt.mu} · ${pt.en}</div>
+   <h2 style="direction:rtl;text-align:right;font-family:Cairo">${pt.ang}</h2>
+   <p class="mu" style="position:relative;font-size:13px;margin-top:4px">${sl.s} سيت × ${sl.lo}-${sl.hi} عدة — اختار اللي متاح في الجيم أو اللي مرتاح عليه. كل جهاز ليه سجل تطور لوحده.</p></div>
+   ${pickOptsHTML(type,i)}`;
+  $('#ov').classList.add('show');
+}
+function doPick(type,i,id){
+  const sl=P[type].sl[i],old=picked(sl);S.pick[sl.key]=id;
+  if(S.live&&typeFor(S.live.k)===type){const d=day(S.live.k);if(old&&old!==id&&d.sets&&d.sets[old]&&!d.sets[old].some(x=>x.done))delete d.sets[old];initSets(S.live.k)}
+  save();if($('#ov').classList.contains('show'))closeSheet();else render();
+  if(S.live&&$('#session').classList.contains('show'))renderSession();
+  toast(`اخترت ${LIB[id].n} ✓`);
+}
+function addCustom(type,i){
+  const n=$('#cuN').value.trim();if(!n){toast('اكتب اسم الجهاز');return}
+  const sl=P[type].sl[i],pt=PT(sl),eq=$('#cuE').value,id='cu_'+Date.now().toString(36);
+  S.custom[id]={n,a:'جهاز خاص بيك',m:pt.m,eq,inc:eq==='db'?2:eq==='machine'?5:2.5,comp:pt.comp,c:pt.c,x:pt.x,alt:[],pat:sl.pat};
+  LIB[id]=S.custom[id];doPick(type,i,id);
+}
+function renderPickInSession(type,i,W,sl,d){
+  const pt=PT(sl),k=S.live.k;
+  const dots=W.sl.map((x,j)=>{const a=picked(x)?(d.sets[actual(x)]||[]):[];const ok=a.length&&a.every(s=>s.done);return`<button class="${j===i?'cur':''} ${ok?'ok':''}" onclick="goEx(${j})">${ok?'✓':picked(x)?j+1:'?'}</button>`}).join('');
+  $('#session').innerHTML=`
+   <div class="s-top"><button class="ibtn" onclick="closeSession()">✕</button>
+     <div class="ttl"><b style="color:${W.c}">${W.n}</b><small>${k===TK()?'النهارده':fL(k)} · <span id="elapsed" class="num">0:00</span></small></div>
+     <button class="btn sm" onclick="finishSession()">إنهاء ✓</button></div>
+   <div class="s-dots">${dots}</div>
+   <div class="s-body">
+     <div class="mu" style="font-size:12px">تمرين ${i+1} من ${W.sl.length}</div>
+     <div class="patl">${pt.mu} · ${pt.en}</div>
+     <div class="exname" style="direction:rtl;font-family:Cairo">${pt.ang}</div>
+     <div class="target"><span>🎯 ${sl.s} سيت × ${sl.lo}-${sl.hi} عدة</span><span>⏱️ راحة ${mmss(sl.rest)}</span></div>
+     <div class="sug">هتلعب الزاوية دي على أنهي جهاز؟ اختار اللي فاضي أو اللي مرتاح عليه — والكوتش هيبدأ يحسبلك الأوزان عليه.</div>
+     ${pickOptsHTML(type,i)}
+     <button class="btn sm" style="margin-top:12px" onclick="exInfo('${type}',${i})">${ic('info')} الزاوية والطريقة الصح</button>
+   </div>
+   <div class="s-nav"><div class="in">
+     <button class="btn" ${i===0?'disabled style="opacity:.4"':''} onclick="goEx(${i-1})">→ السابق</button>
+     ${i===W.sl.length-1?`<button class="btn lime block" onclick="finishSession()">🏁 إنهاء التمرينة</button>`:`<button class="btn block" onclick="goEx(${i+1})">تخطّي ←</button>`}
+   </div></div>`;
+  tickElapsed();
+}
+
+/* بدائل التمرين */
+function swapSheet(slotId){
+  const cur=S.swaps[slotId]||slotId,base=LIB[slotId],opts=[slotId,...base.alt].filter((v,i,a)=>LIB[v]&&a.indexOf(v)===i);
+  $('#sheet').innerHTML=`<div class="sh"><h2>🔄 اختار بديل</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>
+   <p class="mu" style="font-size:13px;margin-bottom:10px">البديل هيفضل محفوظ للمرات الجاية، وتقدر ترجع للأصلي في أي وقت. كل تمرين ليه سجل تطور لوحده.</p>
+   ${opts.map(id=>`<button class="btn block" style="justify-content:space-between;margin-bottom:8px;${id===cur?'border-color:var(--lime)':''}" onclick="doSwap('${slotId}','${id}')">
+     <span style="text-align:right">${LIB[id].n}<br><small class="mu">${LIB[id].a} · ${EQ[LIB[id].eq]}</small></span><span>${id===cur?'✓ الحالي':id===slotId?'الأصلي':''}</span></button>`).join('')}`;
+  $('#ov').classList.add('show');
+}
+function doSwap(slotId,id){
+  const old=S.swaps[slotId]||slotId;if(id===slotId)delete S.swaps[slotId];else S.swaps[slotId]=id;
+  if(S.live){const d=day(S.live.k);if(d.sets&&d.sets[old]&&!d.sets[old].some(s=>s.done))delete d.sets[old];initSets(S.live.k)}
+  save();closeSheet();if(S.live)renderSession();toast('اتغيّر التمرين ✓');
+}
+/* حاسبة الطارات */
+function plateSheet(w){
+  $('#sheet').innerHTML=`<div class="sh"><h2>🧮 حاسبة الطارات</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>
+   <label class="l">الوزن الكلي (kg) — البار الأوليمبي 20kg</label><input type="number" inputmode="decimal" id="plW" value="${w}" oninput="plCalc()">
+   <div id="plOut"></div>`;$('#ov').classList.add('show');plCalc();
+}
+function plCalc(){
+  const w=+$('#plW').value||0,bar=20;let side=(w-bar)/2;const P=[[25,'#ff4d4d',80],[20,'#38b6ff',74],[15,'#ffb627',66],[10,'#3ddc84',58],[5,'#ffffff',48],[2.5,'#b9bccb',40],[1.25,'#80849c',34]];const out=[];
+  if(side<0){$('#plOut').innerHTML='<p class="empty">الوزن أقل من البار</p>';return}
+  P.forEach(([p,c,h])=>{while(side>=p-1e-9){out.push([p,c,h]);side-=p}});
+  $('#plOut').innerHTML=`<p class="mu" style="text-align:center;margin-top:12px">في كل جنب:</p><div class="plates">${out.map(([p,c,h])=>`<div class="plate" style="background:${c};height:${h}px">${p}</div>`).join('')||'<span class="mu">البار فاضي</span>'}</div>
+   ${side>0.01?`<p class="mu" style="text-align:center;font-size:12px">فاضل ${side.toFixed(2)}kg مش هتعرف تركبهم بالطارات المتاحة</p>`:''}`;
+}
+
+/* مؤقت الراحة */
+let rEnd=0,rTot=0,rInt=null;
+function restStart(sec,l,s){rTot=sec;rEnd=Date.now()+sec*1000;$('#restL').textContent=l;$('#restS').textContent=s;$('#rest').classList.add('show');clearInterval(rInt);rInt=setInterval(restTick,250);restTick()}
+function restAdd(n){rEnd+=n*1000;rTot=Math.max(1,rTot+n);restTick()}
+function restStop(){clearInterval(rInt);$('#rest').classList.remove('show')}
+function restTick(){const left=(rEnd-Date.now())/1000;$('#restT').textContent=mmss(Math.ceil(Math.max(0,left)));$('#restP').style.width=Math.max(0,left/rTot*100)+'%';
+  if(left<=0){clearInterval(rInt);beep();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}$('#restL').textContent='يلا السيت الجاي 💪';$('#restS').textContent='';setTimeout(()=>{if(Date.now()>rEnd+2500)restStop()},3000)}}
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.2);o.start(a.currentTime+t);o.stop(a.currentTime+t+.22)})}catch(e){}}
+
+/* ---------- الكالندر ---------- */
+function vCal(){
+  const ks=rangeK(),tk=TK(),rot=rotation();
+  let g=['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'].map(w=>`<div class="wd">${w}</div>`).join('');
+  const off=(pK(ks[0]).getDay()+1)%7;for(let i=0;i<off;i++)g+=`<div class="cell emp"></div>`;let pm=-1;
+  ks.forEach(k=>{const d=pK(k),st=(S.days[k]||{}).status;let c='cell',lb='';if(st)c+=' '+st;if(k===tk)c+=' today';if(k>tk&&!st)c+=' fut';if(k<tk&&!st)c+=' pn';
+    if(st==='trained'){const t=rot.a[k];lb=`<span class="t" style="color:${P[t].c}">${P[t].n}</span>`}else if(st==='rest')lb=`<span class="t" style="color:var(--o)">راحة</span>`;
+    else if(st==='missed')lb=`<span class="t" style="color:var(--r)">غياب</span>`;else if(k===tk)lb=`<span class="t" style="color:${P[typeFor(k)].c}">${P[typeFor(k)].n}</span>`;
+    const m=d.getMonth()!==pm?`<span class="m">${d.toLocaleDateString('ar-EG',{month:'short'})}</span>`:'';pm=d.getMonth();
+    g+=`<div class="${c}" onclick="daySheet('${k}')">${m}<span class="n">${d.getDate()}</span>${lb}</div>`});
+  $('#view').innerHTML=`<section class="card"><h3>${hic('cal')}شهر الاشتراك <span class="r">${fS(ks[0])} ← ${fS(ks[ks.length-1])}</span></h3>
+   <div class="legend"><span><i style="background:var(--g)"></i>اتمرنت</span><span><i style="background:var(--o)"></i>راحة</span><span><i style="background:var(--r)"></i>متمرنتش</span><span><i style="border:1px dashed #666"></i>متسجلش</span></div>
+   <div class="cal">${g}</div></section>
+   <section class="card"><h3>${hic('repeat','var(--s2)')}إزاي الترتيب بيمشي؟</h3><p style="font-size:13px;line-height:1.8" class="mu">كل يوم بتعلّمه <b style="color:var(--g)">اتمرنت</b> بياخد التمرينة اللي عليها الدور. أيام <b style="color:var(--o)">الراحة</b> و<b style="color:var(--r)">الغياب</b> مبتحركش الدور — يعني لو آخر تمرينة Legs وغبت يومين، أول ما ترجع هتلاقي Upper A. وتقدر تغيّر تمرينة أي يوم بإيدك والترتيب يكمل من بعدها.</p>
+   <div class="rot">${SPLIT.map(s=>`<span class="${s===rot.next?'on':''}" style="${s===rot.next?'background:'+P[s].c:''}">${P[s].n}</span>`).join('')}</div></section>`;
+}
+function daySheet(k){
+  const d=S.days[k]||{},st=d.status,auto=autoType(k),type=typeFor(k);
+  const logged=Object.entries(d.sets||{}).map(([id,a])=>[id,a.filter(s=>s.done)]).filter(([,a])=>a.length);
+  $('#sheet').innerHTML=`<div class="sh"><h2>${fL(k)}</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>
+   <div class="sts"><button class="sb g ${st==='trained'?'on':''}" onclick="setSt('${k}','trained')"><span class="e">💪</span>اتمرنت</button>
+   <button class="sb o ${st==='rest'?'on':''}" onclick="setSt('${k}','rest')"><span class="e">😴</span>راحة</button>
+   <button class="sb r ${st==='missed'?'on':''}" onclick="setSt('${k}','missed')"><span class="e">❌</span>متمرنتش</button></div>
+   ${st?`<button class="mu" style="font-size:12px;margin-top:8px;text-decoration:underline" onclick="setSt('${k}',null)">مسح حالة اليوم</button>`:''}
+   ${st!=='rest'&&st!=='missed'?`<label class="l">التمرينة</label><select onchange="setType('${k}',this.value)">
+     <option value="" ${!d.type?'selected':''}>تلقائي حسب الترتيب (${P[auto].n})</option>${SPLIT.map(s=>`<option value="${s}" ${d.type===s?'selected':''}>${P[s].n} — ${P[s].ar}</option>`).join('')}</select>
+   <div style="margin-top:12px">${logged.length?logged.map(([id,a])=>`<div class="hist"><div><span>${LIB[id]?LIB[id].n:id}</span><span>${a.map(s=>`${s.w}×${s.r}`).join(' · ')}</span></div></div>`).join(''):'<p class="mu" style="font-size:13px">مفيش أوزان متسجلة لليوم ده.</p>'}</div>
+   <button class="btn lime block" style="margin-top:12px" onclick="closeSheet();${k===TK()?`startFlow('${k}')`:`openSession('${k}')`}">${logged.length?'✏️ افتح وعدّل الأوزان':'🏋️ سجّل تمرينة '+P[type].n}</button>`:''}
+   <label class="l">📝 ملاحظات</label><textarea rows="2" oninput="day('${k}').note=this.value;save()" placeholder="إحساسك، أي وجع، ملاحظة...">${d.note||''}</textarea>`;
+  $('#ov').classList.add('show');
+}
+function setSt(k,s){const d=day(k);if(s)d.status=s;else delete d.status;save();daySheet(k);render();toast(s?{trained:'💪 اتمرنت',rest:'😴 راحة',missed:'❌ متمرنتش'}[s]:'اتمسحت')}
+function setType(k,t){const d=day(k);if(t)d.type=t;else delete d.type;save();daySheet(k);render()}
+
+/* ---------- التطور ---------- */
+function vProg(){
+  const ids=Object.keys(LIB).filter(id=>sessions(id).length);
+  if(!ids.length){$('#view').innerHTML=`<section class="card"><div class="empty">📈<br>أول ما تخلّص أول تمرينة هتلاقي هنا رسم بياني لكل تمرين، أرقامك القياسية، وتطور قوتك.<br>كل اللي عليك تعلّم ✓ على السيتات وانت بتتمرن.</div></section>`;return}
+  const sel=window._pex&&ids.includes(window._pex)?window._pex:ids[0],met=window._pmet||'top';
+  const prs=ids.map(id=>{const s=sessions(id);return{id,top:Math.max(...s.map(x=>x.top)),first:s[0].top,n:s.length}}).sort((a,b)=>b.top-a.top);
+  $('#view').innerHTML=`<section class="card"><h3>${hic('trend','var(--ok)')}تطور تمرين</h3>
+   <div class="row" style="margin-bottom:10px"><select onchange="window._pex=this.value;vProg()">${ids.map(id=>`<option value="${id}" ${id===sel?'selected':''}>${LIB[id].n} (${sessions(id).length})</option>`).join('')}</select>
+   <select style="flex:0 0 130px" onchange="window._pmet=this.value;vProg()"><option value="top" ${met==='top'?'selected':''}>أعلى وزن</option><option value="e1rm" ${met==='e1rm'?'selected':''}>1RM تقديري</option><option value="vol" ${met==='vol'?'selected':''}>الحجم</option></select></div>
+   <canvas id="ch"></canvas><div id="pst" class="grid4" style="margin-top:10px"></div><div class="hist" id="ph" style="margin-top:10px"></div></section>
+   <section class="card"><h3>${hic('trophy','var(--warn)')}لوحة الأرقام القياسية</h3><div class="hist">${prs.map(p=>`<div><span>${LIB[p.id].n}</span><span>${p.first}kg → <b style="color:var(--lime)">${p.top}kg</b> ${p.top>p.first?`(+${Math.round((p.top-p.first)/(p.first||1)*100)}%)`:''}</span></div>`).join('')}</div></section>`;
+  const ss=sessions(sel),vals=ss.map(s=>met==='top'?s.top:met==='e1rm'?Math.round(s.e1rm*10)/10:Math.round(s.vol));
+  drawLine($('#ch'),ss.map(s=>fS(s.k)),vals,met==='vol'?'':'kg');
+  const f=ss[0].top,l=ss[ss.length-1].top,ch=f?Math.round((l-f)/f*100):0;
+  $('#pst').innerHTML=`<div class="stat"><span class="num">${Math.max(...ss.map(s=>s.top))}</span><small>🏆 أعلى kg</small></div>
+   <div class="stat"><span class="num" style="color:${ch>=0?'var(--g)':'var(--r)'}">${ch>=0?'+':''}${ch}%</span><small>تحسن</small></div>
+   <div class="stat"><span class="num">${Math.round(Math.max(...ss.map(s=>s.e1rm)))}</span><small>1RM تقديري</small></div>
+   <div class="stat"><span class="num">${ss.length}</span><small>جلسة</small></div>`;
+  $('#ph').innerHTML=ss.slice().reverse().map(s=>`<div><span>${fL(s.k)}</span><span>${s.sets.map(x=>`${x.w}×${x.r}`).join(' · ')}</span></div>`).join('');
+}
+function drawLine(c,labels,vals,unit){
+  if(!c)return;const dpr=window.devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+  const pl=40,pr=14,pt=22,pb=26;let mn=Math.min(...vals),mx=Math.max(...vals);if(mn===mx){mn-=5;mx+=5}const pd=(mx-mn)*.18;mn=Math.max(0,mn-pd);mx+=pd;
+  const X=i=>labels.length===1?(pl+W-pr)/2:pl+(W-pl-pr)*i/(labels.length-1),Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+  const cs=getComputedStyle(document.documentElement),cv=n=>cs.getPropertyValue(n).trim();const BR=cv('--brand2'),INK=cv('--ink'),MUT=cv('--muted'),LN=cv('--line'),SF=cv('--surface'),AC=cv('--accent');x.font='600 11px Plus Jakarta Sans, Cairo';x.fillStyle=MUT;x.strokeStyle=LN;
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,y=Y(v);x.beginPath();x.moveTo(pl,y);x.lineTo(W-pr,y);x.stroke();x.textAlign='right';x.fillText(Math.round(v),pl-6,y+4)}
+  const st=Math.ceil(labels.length/6);labels.forEach((l,i)=>{if(i%st===0||i===labels.length-1){x.textAlign='center';x.fillText(l,X(i),H-6)}});
+  const g=x.createLinearGradient(0,pt,0,H-pb);g.addColorStop(0,BR+'55');g.addColorStop(1,BR+'00');
+  x.beginPath();vals.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));x.lineTo(X(vals.length-1),H-pb);x.lineTo(X(0),H-pb);x.closePath();x.fillStyle=g;x.fill();
+  x.beginPath();vals.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));x.strokeStyle=BR;x.lineWidth=3;x.lineJoin='round';x.stroke();
+  const b=Math.max(...vals);vals.forEach((v,i)=>{x.beginPath();x.arc(X(i),Y(v),v===b?6:4,0,7);x.fillStyle=v===b?AC:SF;x.fill();x.lineWidth=2;x.strokeStyle=BR;x.stroke();
+    if(v===b||i===vals.length-1){x.fillStyle=INK;x.textAlign='center';x.font='800 12px Plus Jakarta Sans';x.fillText(v+unit,X(i),Y(v)-11);x.font='600 11px Plus Jakarta Sans'}});
+}
+
+/* ---------- جسمي وأكلي ---------- */
+function nutrition(){
+  const p=S.prof,w=+p.weight||(S.bw.length?+S.bw[S.bw.length-1].w:0),h=+p.height,a=+p.age;if(!w||!h||!a)return null;
+  const bmr=10*w+6.25*h-5*a+(p.sex==='f'?-161:5),tdee=bmr*1.55;
+  const adj={cut:-450,recomp:-150,bulk:250}[p.goal],kcal=Math.round((tdee+adj)/10)*10;
+  const pro=Math.round(w*(p.goal==='cut'?2.2:2)),fat=Math.round(w*.8),carb=Math.max(0,Math.round((kcal-pro*4-fat*9)/4));
+  return{w,kcal,pro,fat,carb,tdee:Math.round(tdee),water:(w*.035+.7).toFixed(1)};
+}
+function vBody(){
+  const p=S.prof,n=nutrition(),bw=S.bw.slice().sort((a,b)=>a.k<b.k?-1:1);
+  const G={cut:'تنشيف (حرق دهون)',recomp:'نشف وابني عضل مع بعض',bulk:'تضخيم (زيادة عضل)'};
+  let trend='';if(bw.length>=4){const last=bw.slice(-7),prevW=bw.slice(-14,-7);if(prevW.length>=2){const a=last.reduce((s,x)=>s+ +x.w,0)/last.length,b=prevW.reduce((s,x)=>s+ +x.w,0)/prevW.length,ch=a-b;
+    let adv='';if(p.goal==='cut')adv=ch>-.2?'النزول أبطأ من المطلوب — قلّل ١٥٠-٢٠٠ سعر من الكربوهيدرات.':ch<-1?'نازل بسرعة زيادة — زوّد ١٥٠ سعر عشان متخسرش عضل.':'ماشي بمعدل ممتاز، كمّل.';
+    else if(p.goal==='bulk')adv=ch<.1?'الوزن مش بيزيد — زوّد ٢٠٠ سعر.':ch>.5?'بتزيد بسرعة زيادة (غالبًا دهون) — قلّل ١٥٠ سعر.':'زيادة مثالية، كمّل.';
+    else adv=Math.abs(ch)<.3?'وزنك ثابت والأرقام في الجيم بتزيد = بتنشف وتبني. ممتاز.':'الوزن بيتحرك، راجع الأكل.';
+    trend=`<div class="sug" style="margin-top:10px">متوسط آخر أسبوع <b>${a.toFixed(1)}kg</b> (${ch>=0?'+':''}${ch.toFixed(2)} عن الأسبوع اللي قبله). ${adv}</div>`}}
+  $('#view').innerHTML=`
+  <section class="card"><h3>${hic('scale')}وزنك <span class="r">اتوزن الصبح بعد الحمام وقبل الأكل</span></h3>
+   <div class="row"><input type="number" inputmode="decimal" step="0.1" id="bwIn" placeholder="الوزن النهارده (kg)"><button class="btn lime" onclick="addBw()">سجّل</button></div>
+   ${bw.length>=2?'<canvas id="bwc" style="margin-top:12px;height:180px"></canvas>':bw.length?`<p class="mu" style="font-size:13px;margin-top:10px">آخر وزن: ${bw[0].w}kg — سجّل كام يوم وهيظهرلك الرسم.</p>`:''}${trend}</section>
+  <section class="card"><h3>${hic('user')}بياناتك</h3>
+   <div class="grid2"><div><label class="l">السن</label><input type="number" value="${p.age}" onchange="setP('age',this.value)"></div>
+   <div><label class="l">الطول (cm)</label><input type="number" value="${p.height}" onchange="setP('height',this.value)"></div>
+   <div><label class="l">الوزن (kg)</label><input type="number" step="0.1" value="${p.weight}" onchange="setP('weight',this.value)"></div>
+   <div><label class="l">النوع</label><select onchange="setP('sex',this.value)"><option value="m" ${p.sex==='m'?'selected':''}>ذكر</option><option value="f" ${p.sex==='f'?'selected':''}>أنثى</option></select></div></div>
+   <label class="l">هدفك</label><select onchange="setP('goal',this.value)">${Object.entries(G).map(([k,v])=>`<option value="${k}" ${p.goal===k?'selected':''}>${v}</option>`).join('')}</select></section>
+  ${n?`<section class="card"><h3>${hic('food','var(--warn)')}أكلك اليومي <span class="r">${G[p.goal]}</span></h3>
+   <div class="macro"><div><span class="num" style="color:var(--lime)">${n.kcal}</span><small>سعر حراري</small></div><div><span class="num">${n.pro}g</span><small>بروتين</small></div><div><span class="num">${n.carb}g</span><small>كارب</small></div><div><span class="num">${n.fat}g</span><small>دهون</small></div></div>
+   <p class="mu" style="font-size:12px;margin-top:10px">💧 مية: <b class="num" style="font-size:16px;color:var(--tx)">${n.water}L</b> في اليوم (زوّد نص لتر يوم التمرين) · حرقك التقريبي ${n.tdee} سعر.</p>
+   <div class="sug" style="margin-top:10px">🎯 الأهم: <b>${n.pro}g بروتين</b> يعني تقريبًا <b>${Math.round(n.pro/4)}g في كل وجبة</b> على ٤ وجبات. لو مش هتعد سعرات، عدّ البروتين بس وكُل لحد ما تشبع.</div></section>
+  <section class="card"><h3>${hic('egg','var(--warn)')}مصادر بروتين سهلة <span class="r">أرقام تقريبية</span></h3><div class="food">
+   ${[['صدور فراخ مطبوخة ١٥٠ج','~45g'],['٣ بيضات','~18g'],['علبة تونة مصفّاة','~25g'],['لحمة قليلة الدهن مطبوخة ١٥٠ج','~38g'],['جبنة قريش ٢٠٠ج','~22g'],['زبادي يوناني علبة','~15-18g'],['فول مدمس طبق ٢٠٠ج','~15g'],['عدس مطبوخ طبق','~15g'],['لبن كوباية','~8g'],['سكوب واي بروتين','~24g']].map(([a,b])=>`<div><span>${a}</span><span class="num" style="font-size:17px;color:var(--lime)">${b}</span></div>`).join('')}
+  </div></section>`:`<section class="card"><div class="empty">اكتب سنك وطولك ووزنك فوق ⬆️<br>والكوتش هيحسبلك السعرات والبروتين والمية اللي محتاجهم بالظبط حسب هدفك.</div></section>`}
+  <section class="card"><h3>${hic('moon','var(--brand)')}الاستشفاء</h3><p style="font-size:13px;line-height:1.9">• نوم ٧-٩ ساعات — أهم من أي مكمّل.<br>• يوم الراحة: مشي ٣٠-٤٥ دقيقة بيسرّع الاستشفاء.<br>• الكرياتين مونوهيدرات ٣-٥ جرام يوميًا من أكتر المكملات المدروسة للقوة — اسأل دكتور لو عندك أي مشكلة صحية في الكلى.<br>• لو حاسس بتعب مستمر وأرقامك بتنزل أسبوع ورا أسبوع، خد ٢-٣ أيام راحة.</p></section>`;
+  if(bw.length>=2)drawLine($('#bwc'),bw.map(x=>fS(x.k)),bw.map(x=>+x.w),'kg');
+}
+function setP(k,v){S.prof[k]=v;save();vBody()}
+function addBw(){const v=+$('#bwIn').value;if(!v||v<30||v>300){toast('اكتب وزن صحيح');return}const k=TK();S.bw=S.bw.filter(x=>x.k!==k);S.bw.push({k,w:v});S.prof.weight=v;save();vBody();toast('اتسجّل الوزن ✓')}
+
+/* ---------- مكتبة التمارين ---------- */
+function vLib(){
+  const q=(window._lq||'').trim(),f=window._lf||'';
+  const inProg=new Set();SPLIT.forEach(s=>P[s].sl.forEach(sl=>{if(picked(sl))inProg.add(picked(sl))}));
+  const list=Object.entries(LIB).filter(([id,e])=>(!f||e.m[0]===f)&&(!q||(e.n+e.a).toLowerCase().includes(q.toLowerCase())));
+  $('#view').innerHTML=`<section class="card"><h3>${hic('book')}مكتبة التمارين <span class="r">${Object.keys(LIB).length} تمرين</span></h3>
+   <input placeholder="🔍 دوّر على تمرين..." value="${q}" oninput="window._lq=this.value;clearTimeout(window._lt);window._lt=setTimeout(()=>{vLib();const i=document.querySelector('#view input');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
+   <div class="chips" style="margin:10px 0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px"><button class="chip" style="${!f?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}" onclick="window._lf='';vLib()">الكل</button>${Object.entries(MUS).map(([k,v])=>`<button class="chip" style="white-space:nowrap;${f===k?'background:var(--ink);color:var(--bg);border-color:var(--ink)':''}" onclick="window._lf='${k}';vLib()">${v}</button>`).join('')}</div>
+   ${list.map(([id,e])=>`<details class="libi"><summary><div><b>${e.n}</b>${inProg.has(id)?' <span class="tag" style="background:var(--lime-d);color:var(--lime)">في برنامجك</span>':''}<small>${e.a} · ${e.m.map(m=>MUS[m]).join('، ')}</small></div><span class="tag">${EQ[e.eq]}</span></summary>
+     <div class="body"><ol>${e.c.map(c=>`<li>${c}</li>`).join('')}</ol><span style="color:var(--o)">❌ الغلط الشائع:</span> ${e.x}
+     ${e.alt.length?`<br><span class="mu">البدائل: ${e.alt.map(a=>LIB[a]?LIB[a].n:a).join('، ')}</span>`:''}</div></details>`).join('')||'<p class="empty">مفيش نتايج</p>'}</section>
+   <section class="card"><h3>${hic('brain','var(--sx)')}قواعد الكوتش</h3><p style="font-size:13px;line-height:1.9">
+   <b>التطور التدريجي (Double Progression):</b> كل تمرين ليه مدى عدات (مثلاً 6-10). ثبّت الوزن وزوّد العدات لحد ما توصل الحد الأعلى في كل السيتات — بعدها زوّد الوزن وارجع للحد الأدنى. السيستم بيعمل الحسبة دي لوحده ويقولك الوزن والعدات كل مرة.<br>
+   <b>تقييم السيت:</b> بعد كل سيت قول كان سهل ولا صعب. لو وصلت للفشل، الكوتش مش هيزوّد الوزن المرة الجاية حتى لو عملت العدات.<br>
+   <b>الثبات:</b> لو الوزن وقف معاك جلستين، هينزلك ١٠٪ تبني منها تاني.<br>
+   <b>الجاهزية:</b> لو نومك وطاقتك وحشين، هيشيل سيت من كل تمرين.</p></section>`;
+}
+
+/* ---------- الإعدادات وأول مرة ---------- */
+function openSettings(){
+  const p=S.prof;
+  $('#sheet').innerHTML=`<div class="sh"><h2>⚙️ الإعدادات</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>
+   <div class="grid2"><div><label class="l">الاسم</label><input id="sN" value="${p.name}"></div>
+   <div><label class="l">مستواك</label><select id="sLv"><option value="beg" ${p.level==='beg'?'selected':''}>مبتدئ / راجع بعد انقطاع</option><option value="int" ${p.level==='int'?'selected':''}>متوسط (أكتر من سنة)</option></select></div>
+   <div><label class="l">بداية الاشتراك</label><input id="sSt" type="date" value="${p.start}"></div>
+   <div><label class="l">المدة (يوم)</label><input id="sD" type="number" value="${p.days}"></div></div>
+   <button class="btn lime block" style="margin:14px 0" onclick="saveSet()">حفظ</button>
+   <h3 style="font-size:14px;margin:8px 0">💾 نسخة احتياطية</h3><p class="mu" style="font-size:12px;margin-bottom:8px">بياناتك متخزنة على المتصفح ده بس. نزّل نسخة كل أسبوع.</p>
+   <div class="row" style="flex-wrap:wrap"><button class="btn sm" onclick="exportData()">⬇️ تصدير</button><button class="btn sm" onclick="$('#impF').click()">⬆️ استيراد</button><button class="btn sm" style="color:var(--r)" onclick="resetAsk()">🗑️ مسح الكل</button></div>`;
+  $('#ov').classList.add('show');
+}
+function saveSet(){S.prof.name=$('#sN').value.trim()||'زياد';S.prof.level=$('#sLv').value;S.prof.start=$('#sSt').value||S.prof.start;S.prof.days=Math.max(1,+$('#sD').value||30);save();closeSheet();toast('اتحفظ ✓')}
+function exportData(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`ziad-coach-${TK()}.json`;a.click();toast('اتنزلت النسخة ✓')}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.days||!d.prof)throw 0;S=d;save();closeSheet();toast('اتستوردت ✓')}catch(x){toast('الملف مش صحيح')}};r.readAsText(f);e.target.value=''}
+function resetAsk(){$('#sheet').innerHTML=`<div class="sh"><h2>متأكد؟</h2><button class="ibtn" onclick="openSettings()">✕</button></div><p class="mu" style="margin-bottom:14px">كل الأيام والأوزان هتتمسح نهائي.</p>
+  <div class="row"><button class="btn block" style="background:var(--r);border-color:var(--r)" onclick="const p=S.prof;S=blank();S.prof=p;S.onb=true;save();closeSheet();toast('اتمسح')">امسح</button><button class="btn block" onclick="openSettings()">لأ</button></div>`}
+function onboard(){
+  const p=S.prof;
+  $('#sheet').innerHTML=`<div style="text-align:center;margin-bottom:10px"><div style="font-size:48px">🧢</div><h2 style="font-size:22px;font-weight:900">أهلاً يا ${p.name}، أنا الكوتش بتاعك</h2>
+   <p class="mu" style="font-size:13px;line-height:1.8">هقولك كل تمرينة تلعب إيه، بكام كيلو، وكام عدة — وهزوّدلك الأوزان لما تبقى جاهز. محتاج منك كام معلومة بس:</p></div>
+   <div class="grid2"><div><label class="l">السن</label><input id="oA" type="number" value="${p.age}"></div><div><label class="l">الطول cm</label><input id="oH" type="number" value="${p.height}"></div>
+   <div><label class="l">الوزن kg</label><input id="oW" type="number" step="0.1" value="${p.weight}"></div>
+   <div><label class="l">مستواك</label><select id="oL"><option value="beg">مبتدئ / راجع</option><option value="int">متوسط</option></select></div></div>
+   <label class="l">هدفك</label><select id="oG"><option value="recomp">أنشف وأبني عضل مع بعض</option><option value="cut">تنشيف (حرق دهون)</option><option value="bulk">تضخيم</option></select>
+   <button class="btn lime block" style="margin-top:16px;padding:15px" onclick="finishOnb()">يلا نبدأ 💪</button>
+   <button class="btn block" style="margin-top:8px" onclick="S.onb=true;save();closeSheet()">بعدين</button>`;
+  $('#ov').classList.add('show');
+}
+function finishOnb(){Object.assign(S.prof,{age:$('#oA').value,height:$('#oH').value,weight:$('#oW').value,level:$('#oL').value,goal:$('#oG').value});
+  if(+S.prof.weight){S.bw=S.bw.filter(x=>x.k!==TK());S.bw.push({k:TK(),w:+S.prof.weight})}S.onb=true;save();closeSheet();toast('جاهزين 🔥')}
+function closeSheet(){$('#ov').classList.remove('show');if(window._readyInSheet){window._readyInSheet=null}render()}
+function startFlowSheet(k){$('#sheet').innerHTML=`<div class="sh"><h2>قبل ما نبدأ 🩺</h2><button class="ibtn" onclick="closeSheet()">✕</button></div>${readyCard(k).replace('<section class="card">','<div>').replace('</section>','</div>')}
+  <p class="mu" style="font-size:12px;margin-top:10px">${(()=>{const r=readyScore(S.days[k]);return r===null?'':r<=2.3?'😮‍💨 هخفف التمرينة: سيت أقل في كل تمرين.':r>=4?'🔥 جاهزيتك عالية — يوم تكسر فيه أرقام.':'👍 تمام، تمرينة عادية.'})()}</p>
+  <button class="btn lime block" style="margin-top:12px" onclick="closeSheet();openSession('${k}')">يلا نبدأ</button>
+  <button class="btn block" style="margin-top:8px" onclick="closeSheet();openSession('${k}')">تخطّي</button>`;window._readyInSheet=k;$('#ov').classList.add('show')}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2000)}
+window.addEventListener('resize',()=>{if(tab==='prog')vProg();if(tab==='body')vBody()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#ov').classList.contains('show'))closeSheet();else if($('#session').classList.contains('show'))closeSession()}});
+
+/* الثيم (فاتح/غامق) */
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#themeBtn').innerHTML=t==='dark'?SUN:MOON;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#0b0d1a':'#f6f3ec'}
+function toggleTheme(){const t=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ziad_coach_theme',t)}catch(e){}applyTheme(t);render()}
+(()=>{let t='light';try{t=localStorage.getItem('ziad_coach_theme')||'light'}catch(e){}applyTheme(t)})();
+
+/* تشغيل */
+SPLIT.forEach(t=>P[t].sl.forEach(sl=>{if(!S.pick[sl.key]&&sessions(sl.id).length)S.pick[sl.key]=sl.id}));
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=ic(e.dataset.ic));$('#mk').innerHTML=ic('dumbbell');
+go('home');
+if(S.live){toast('عندك تمرينة مفتوحة — دوس "كمّل التمرينة"')}
+if(!S.onb)setTimeout(onboard,300);
+</script>
+</body>
+</html>
