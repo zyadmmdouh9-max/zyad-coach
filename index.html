@@ -560,7 +560,7 @@ const hic=(n,c)=>`<span class="hi"${c?` style="--hc:${c}"`:''}>${ic(n)}</span>`;
 
 /* ---------- التخزين ---------- */
 const KEY='ziad_coach_v2';let memS=null;
-function blank(){return{v:2,onb:false,prof:{name:'زياد',sex:'m',age:'',height:'',weight:'',goal:'recomp',level:'beg',start:'2026-11-27',days:30},days:{},bw:[],swaps:{},pick:{},custom:{},live:null}}
+function blank(){return{v:2,onb:false,prof:{name:'زياد',sex:'m',age:'',height:'',weight:'',goal:'recomp',level:'beg',start:'2026-11-30',days:30},days:{},bw:[],swaps:{},pick:{},custom:{},live:null}}
 function load(){
   let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!s){s=blank();try{const o=JSON.parse(localStorage.getItem('ziad_gym_v1'));if(o&&o.days){ // نقل بيانات النسخة القديمة
@@ -586,7 +586,7 @@ const day=k=>S.days[k]||(S.days[k]={});
 const mmss=s=>`${Math.floor(s/60)}:${pad(Math.max(0,Math.floor(s%60)))}`;
 
 /* ---------- الترتيب Push→Pull→Legs→Upper→Upper (الغياب والراحة مبيحركوش الدور) ---------- */
-function trainedKeys(){return Object.keys(S.days).filter(k=>S.days[k].status==='trained').sort()}
+function trainedKeys(){return Object.keys(S.days).filter(k=>S.days[k].status==='trained'&&k>=S.prof.start).sort()}
 function rotation(){const a={};let i=0;for(const k of trainedKeys()){const o=S.days[k].type;const t=o&&P[o]?o:SPLIT[i%5];a[k]=t;i=SPLIT.indexOf(t)+1}return{a,next:SPLIT[i%5]}}
 function autoType(k){let i=0;for(const x of trainedKeys()){if(x>=k)break;const o=S.days[x].type;const t=o&&P[o]?o:SPLIT[i%5];i=SPLIT.indexOf(t)+1}return SPLIT[i%5]}
 function typeFor(k){const o=(S.days[k]||{}).type;return o&&P[o]?o:autoType(k)}
