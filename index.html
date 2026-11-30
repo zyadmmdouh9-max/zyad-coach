@@ -569,7 +569,7 @@ function load(){
     if(o.settings){s.prof.start=o.settings.start||s.prof.start;s.prof.days=o.settings.days||30}}}catch(e){}}
   return s;
 }
-let S=load();S.pick=S.pick||{};S.custom=S.custom||{};Object.assign(LIB,S.custom);
+let S=load();if(S.prof&&S.prof.start==='2026-11-27')S.prof.start='2026-11-30';S.pick=S.pick||{};S.custom=S.custom||{};Object.assign(LIB,S.custom);
 function save(){memS=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* ---------- تواريخ ---------- */
